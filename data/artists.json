@@ -1,0 +1,1021 @@
+{
+"rows": [
+{
+"artist": "Curtis Mayfield",
+"from": 1958,
+"to": "1999",
+"end_year": 1999,
+"active": "no",
+"scenes": "Chicago",
+"songs": "Move On Up · Superfly · Pusherman"
+},
+{
+"artist": "Bobby Womack",
+"from": 1954,
+"to": "2014",
+"end_year": 2014,
+"active": "no",
+"scenes": "Sam Cooke circle; Muscle Shoals",
+"songs": "Across 110th Street · That's the Way I Feel About Cha · If You Think You're Lonely Now"
+},
+{
+"artist": "Ann Peebles",
+"from": 1968,
+"to": "2012",
+"end_year": 2012,
+"active": "no",
+"scenes": "Hi Records",
+"songs": "I Can't Stand the Rain · I'm Gonna Tear Your Playhouse Down · 99 Lbs"
+},
+{
+"artist": "Syl Johnson",
+"from": 1959,
+"to": "2022",
+"end_year": 2022,
+"active": "no",
+"scenes": "Hi Records; Chicago",
+"songs": "Is It Because I'm Black · Take Me to the River · Different Strokes"
+},
+{
+"artist": "Esther Phillips",
+"from": 1949,
+"to": "1984",
+"end_year": 1984,
+"active": "no",
+"scenes": "California",
+"songs": "Home Is Where the Hatred Is · What a Diff'rence a Day Makes · Release Me"
+},
+{
+"artist": "Irma Thomas",
+"from": 1959,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "New Orleans",
+"songs": "Time Is on My Side · It's Raining · Ruler of My Heart"
+},
+{
+"artist": "Bettye Swann",
+"from": 1964,
+"to": "1980",
+"end_year": 1980,
+"active": "no",
+"scenes": "Atlantic",
+"songs": "Make Me Yours · Then You Can Tell Me Goodbye · Kiss My Love Goodbye"
+},
+{
+"artist": "Wendy Rene",
+"from": 1964,
+"to": "1969",
+"end_year": 1969,
+"active": "no",
+"scenes": "Stax; Hip-hop samples",
+"songs": "After Laughter (Comes Tears) · Bar-B-Q"
+},
+{
+"artist": "Bobby \"Blue\" Bland",
+"from": 1951,
+"to": "2013",
+"end_year": 2013,
+"active": "no",
+"scenes": "Houston (Duke)",
+"songs": "Ain't No Love in the Heart of the City · I'll Take Care of You · Turn On Your Love Light"
+},
+{
+"artist": "Clarence Carter",
+"from": 1962,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Muscle Shoals; Atlantic",
+"songs": "Slip Away · Patches · Strokin'"
+},
+{
+"artist": "O.V. Wright",
+"from": 1964,
+"to": "1980",
+"end_year": 1980,
+"active": "no",
+"scenes": "Houston (Duke); Hi Records",
+"songs": "A Nickel and a Nail · That's How Strong My Love Is · Eight Men, Four Women"
+},
+{
+"artist": "William Bell",
+"from": 1961,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Stax",
+"songs": "You Don't Miss Your Water · Private Number · I Forgot to Be Your Lover"
+},
+{
+"artist": "The Impressions",
+"from": 1958,
+"to": "2012",
+"end_year": 2012,
+"active": "no",
+"scenes": "Chicago",
+"songs": "People Get Ready · Keep On Pushing · It's All Right"
+},
+{
+"artist": "Latimore",
+"from": 1965,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Miami (TK)",
+"songs": "Let's Straighten It Out · Somethin' 'Bout 'Cha · Stormy Monday"
+},
+{
+"artist": "Harold Melvin & the Blue Notes",
+"from": 1954,
+"to": "1997",
+"end_year": 1997,
+"active": "no",
+"scenes": "Philadelphia",
+"songs": "If You Don't Know Me by Now · Wake Up Everybody · Bad Luck"
+},
+{
+"artist": "The Chi-Lites",
+"from": 1959,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Chicago",
+"songs": "Have You Seen Her · Oh Girl · Are You My Woman (Tell Me So)"
+},
+{
+"artist": "Teddy Pendergrass",
+"from": 1970,
+"to": "2010",
+"end_year": 2010,
+"active": "no",
+"scenes": "Philadelphia",
+"songs": "Close the Door · Turn Off the Lights · Love T.K.O."
+},
+{
+"artist": "Billy Paul",
+"from": 1952,
+"to": "2016",
+"end_year": 2016,
+"active": "no",
+"scenes": "Philadelphia",
+"songs": "Me and Mrs. Jones · Am I Black Enough for You"
+},
+{
+"artist": "Patti LaBelle",
+"from": 1960,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Philadelphia; New Orleans",
+"songs": "Lady Marmalade · If Only You Knew · New Attitude"
+},
+{
+"artist": "Al Wilson",
+"from": 1958,
+"to": "2008",
+"end_year": 2008,
+"active": "no",
+"scenes": "California",
+"songs": "Show and Tell · The Snake"
+},
+{
+"artist": "Charles Bradley",
+"from": 2002,
+"to": "2017",
+"end_year": 2017,
+"active": "no",
+"scenes": "Modern revival; James Brown circle",
+"songs": "The World (Is Going Up in Flames) · Why Is It So Hard · Changes"
+},
+{
+"artist": "The Budos Band",
+"from": 2005,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Modern revival",
+"songs": "Up from the South · Chicago Falcon · Budos Theme"
+},
+{
+"artist": "Curtis Harding",
+"from": 2014,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Modern revival",
+"songs": "Keep On Shining · Wednesday Morning Atonement · Need Your Love"
+},
+{
+"artist": "Otis Redding",
+"from": 1958,
+"to": "1967",
+"end_year": 1967,
+"active": "no",
+"scenes": "Stax; Atlantic",
+"songs": "(Sittin' On) The Dock of the Bay · Try a Little Tenderness · These Arms of Mine"
+},
+{
+"artist": "Aretha Franklin",
+"from": 1956,
+"to": "2018",
+"end_year": 2018,
+"active": "no",
+"scenes": "Atlantic; Muscle Shoals; Bacharach & David",
+"songs": "Respect · (You Make Me Feel Like) A Natural Woman · Chain of Fools"
+},
+{
+"artist": "Dusty Springfield",
+"from": 1958,
+"to": "1999",
+"end_year": 1999,
+"active": "no",
+"scenes": "UK; Atlantic; Bacharach & David",
+"songs": "Son of a Preacher Man · The Look of Love · I Only Want to Be with You"
+},
+{
+"artist": "Van Morrison",
+"from": 1964,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "UK",
+"songs": "Into the Mystic · Moondance · Brown Eyed Girl"
+},
+{
+"artist": "Solomon Burke",
+"from": 1955,
+"to": "2010",
+"end_year": 2010,
+"active": "no",
+"scenes": "Atlantic",
+"songs": "Cry to Me · Everybody Needs Somebody to Love · Got to Get You Off My Mind"
+},
+{
+"artist": "Gladys Knight & the Pips",
+"from": 1953,
+"to": "1989",
+"end_year": 1989,
+"active": "no",
+"scenes": "Motown; Norman Whitfield",
+"songs": "Midnight Train to Georgia · I Heard It Through the Grapevine · Neither One of Us"
+},
+{
+"artist": "Dionne Warwick",
+"from": 1962,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Bacharach & David",
+"songs": "Walk On By · I Say a Little Prayer · Anyone Who Had a Heart"
+},
+{
+"artist": "Sly & the Family Stone",
+"from": 1966,
+"to": "1983",
+"end_year": 1983,
+"active": "no",
+"scenes": "California",
+"songs": "Everyday People · Thank You (Falettinme Be Mice Elf Agin) · If You Want Me to Stay"
+},
+{
+"artist": "The Staple Singers",
+"from": 1948,
+"to": "1994",
+"end_year": 1994,
+"active": "no",
+"scenes": "Stax; Muscle Shoals",
+"songs": "I'll Take You There · Respect Yourself · Let's Do It Again"
+},
+{
+"artist": "Jr. Walker & the All Stars",
+"from": 1961,
+"to": "1995",
+"end_year": 1995,
+"active": "no",
+"scenes": "Motown",
+"songs": "Shotgun · (I'm a) Road Runner · What Does It Take"
+},
+{
+"artist": "Betty Wright",
+"from": 1966,
+"to": "2020",
+"end_year": 2020,
+"active": "no",
+"scenes": "Miami (TK)",
+"songs": "Clean Up Woman · Tonight Is the Night · Shoorah Shoorah"
+},
+{
+"artist": "Charles Wright & the Watts 103rd Street Rhythm Band",
+"from": 1962,
+"to": "1975",
+"end_year": 1975,
+"active": "no",
+"scenes": "California",
+"songs": "Express Yourself · Do Your Thing · Love Land"
+},
+{
+"artist": "Dyke & the Blazers",
+"from": 1965,
+"to": "1971",
+"end_year": 1971,
+"active": "no",
+"scenes": "California",
+"songs": "Funky Broadway · Let a Woman Be a Woman"
+},
+{
+"artist": "Wilson Pickett",
+"from": 1959,
+"to": "2006",
+"end_year": 2006,
+"active": "no",
+"scenes": "Atlantic; Stax; Muscle Shoals",
+"songs": "In the Midnight Hour · Mustang Sally · Land of 1000 Dances"
+},
+{
+"artist": "Fontella Bass",
+"from": 1961,
+"to": "2012",
+"end_year": 2012,
+"active": "no",
+"scenes": "Chicago",
+"songs": "Rescue Me · Recovery"
+},
+{
+"artist": "Arthur Conley",
+"from": 1963,
+"to": "2003",
+"end_year": 2003,
+"active": "no",
+"scenes": "Atlantic; Muscle Shoals",
+"songs": "Sweet Soul Music · Funky Street"
+},
+{
+"artist": "The Spencer Davis Group",
+"from": 1963,
+"to": "1969",
+"end_year": 1969,
+"active": "no",
+"scenes": "UK",
+"songs": "Gimme Some Lovin' · I'm a Man · Keep On Running"
+},
+{
+"artist": "Billy Preston",
+"from": 1956,
+"to": "2006",
+"end_year": 2006,
+"active": "no",
+"scenes": "California; Sam Cooke circle",
+"songs": "Nothing from Nothing · Will It Go Round in Circles · Outa-Space"
+},
+{
+"artist": "The 5th Dimension",
+"from": 1966,
+"to": "1975",
+"end_year": 1975,
+"active": "no",
+"scenes": "California",
+"songs": "Aquarius/Let the Sunshine In · Stoned Soul Picnic · Up, Up and Away"
+},
+{
+"artist": "Harry Nilsson",
+"from": 1962,
+"to": "1994",
+"end_year": 1994,
+"active": "no",
+"scenes": "California",
+"songs": "Everybody's Talkin' · Without You · Coconut"
+},
+{
+"artist": "Parliament",
+"from": 1970,
+"to": "1980",
+"end_year": 1980,
+"active": "no",
+"scenes": "James Brown circle",
+"songs": "Give Up the Funk (Tear the Roof off the Sucker) · Flash Light · P-Funk (Wants to Get Funked Up)"
+},
+{
+"artist": "Jean Knight",
+"from": 1965,
+"to": "2023",
+"end_year": 2023,
+"active": "no",
+"scenes": "New Orleans",
+"songs": "Mr. Big Stuff · Don't Talk About Jody"
+},
+{
+"artist": "The Meters",
+"from": 1965,
+"to": "1977",
+"end_year": 1977,
+"active": "no",
+"scenes": "New Orleans",
+"songs": "Cissy Strut · Look-Ka Py Py · Hey Pocky A-Way"
+},
+{
+"artist": "Ohio Players",
+"from": 1959,
+"to": "1988",
+"end_year": 1988,
+"active": "no",
+"scenes": "Ohio",
+"songs": "Love Rollercoaster · Fire · Funky Worm"
+},
+{
+"artist": "King Floyd",
+"from": 1963,
+"to": "2006",
+"end_year": 2006,
+"active": "no",
+"scenes": "New Orleans",
+"songs": "Groove Me · Baby Let Me Kiss You"
+},
+{
+"artist": "James Brown",
+"from": 1953,
+"to": "2006",
+"end_year": 2006,
+"active": "no",
+"scenes": "James Brown circle; Ohio",
+"songs": "Papa's Got a Brand New Bag · Get Up (I Feel Like Being a) Sex Machine · Funky Drummer"
+},
+{
+"artist": "The J.B.'s",
+"from": 1970,
+"to": "1976",
+"end_year": 1976,
+"active": "no",
+"scenes": "James Brown circle",
+"songs": "Pass the Peas · Doing It to Death · Gimme Some More"
+},
+{
+"artist": "Bill Withers",
+"from": 1970,
+"to": "1985",
+"end_year": 1985,
+"active": "no",
+"scenes": "California",
+"songs": "Ain't No Sunshine · Lean on Me · Use Me"
+},
+{
+"artist": "Ray Charles",
+"from": 1947,
+"to": "2004",
+"end_year": 2004,
+"active": "no",
+"scenes": "Atlantic",
+"songs": "What'd I Say · Georgia on My Mind · Hit the Road Jack"
+},
+{
+"artist": "Edwin Starr",
+"from": 1963,
+"to": "2003",
+"end_year": 2003,
+"active": "no",
+"scenes": "Motown; Norman Whitfield",
+"songs": "War · Twenty-Five Miles · Agent Double-O-Soul"
+},
+{
+"artist": "War",
+"from": 1969,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "California",
+"songs": "Low Rider · Why Can't We Be Friends? · The World Is a Ghetto"
+},
+{
+"artist": "Fred Wesley",
+"from": 1962,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "James Brown circle",
+"songs": "Damn Right I Am Somebody · House Party"
+},
+{
+"artist": "Chic",
+"from": 1976,
+"to": "1983",
+"end_year": 1983,
+"active": "no",
+"scenes": "Atlantic; Boogie & disco",
+"songs": "Le Freak · Good Times · I Want Your Love"
+},
+{
+"artist": "The Isley Brothers",
+"from": 1954,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Ohio; Motown",
+"songs": "It's Your Thing · Who's That Lady · Shout · Footsteps in the Dark"
+},
+{
+"artist": "The O'Jays",
+"from": 1958,
+"to": "2022",
+"end_year": 2022,
+"active": "no",
+"scenes": "Philadelphia; Ohio",
+"songs": "Love Train · Back Stabbers · For the Love of Money"
+},
+{
+"artist": "Rose Royce",
+"from": 1973,
+"to": "1989",
+"end_year": 1989,
+"active": "no",
+"scenes": "Norman Whitfield; California; Boogie & disco",
+"songs": "Car Wash · Wishing on a Star · I Wanna Get Next to You"
+},
+{
+"artist": "The Gap Band",
+"from": 1967,
+"to": "2010",
+"end_year": 2010,
+"active": "no",
+"scenes": "Boogie & disco",
+"songs": "Outstanding · Early in the Morning · Burn Rubber on Me"
+},
+{
+"artist": "Smokey Robinson",
+"from": 1972,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Motown",
+"songs": "Cruisin' · Quiet Storm · Being with You"
+},
+{
+"artist": "Smokey Robinson & the Miracles",
+"from": 1955,
+"to": "1972",
+"end_year": 1972,
+"active": "no",
+"scenes": "Motown",
+"songs": "The Tracks of My Tears · The Tears of a Clown · Ooo Baby Baby"
+},
+{
+"artist": "The Temptations",
+"from": 1960,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Motown; Norman Whitfield",
+"songs": "My Girl · Papa Was a Rollin' Stone · Just My Imagination"
+},
+{
+"artist": "Heatwave",
+"from": 1975,
+"to": "1982",
+"end_year": 1982,
+"active": "no",
+"scenes": "Boogie & disco",
+"songs": "Boogie Nights · Always and Forever · Groove Line"
+},
+{
+"artist": "The Dramatics",
+"from": 1964,
+"to": "1990",
+"end_year": 1990,
+"active": "no",
+"scenes": "Stax",
+"songs": "Whatcha See Is Whatcha Get · In the Rain"
+},
+{
+"artist": "Isaac Hayes",
+"from": 1962,
+"to": "2008",
+"end_year": 2008,
+"active": "no",
+"scenes": "Stax; Bacharach & David",
+"songs": "Theme from Shaft · Walk On By · Do Your Thing"
+},
+{
+"artist": "Eddie Kendricks",
+"from": 1971,
+"to": "1992",
+"end_year": 1992,
+"active": "no",
+"scenes": "Motown",
+"songs": "Keep On Truckin' · Girl You Need a Change of Mind · Boogie Down"
+},
+{
+"artist": "William DeVaughn",
+"from": 1972,
+"to": "1980",
+"end_year": 1980,
+"active": "no",
+"scenes": "Philadelphia",
+"songs": "Be Thankful for What You Got"
+},
+{
+"artist": "The Undisputed Truth",
+"from": 1970,
+"to": "1981",
+"end_year": 1981,
+"active": "no",
+"scenes": "Motown; Norman Whitfield",
+"songs": "Smiling Faces Sometimes · You + Me = Love"
+},
+{
+"artist": "Leon Haywood",
+"from": 1962,
+"to": "2016",
+"end_year": 2016,
+"active": "no",
+"scenes": "California",
+"songs": "I Want'a Do Something Freaky to You · Don't Push It Don't Force It"
+},
+{
+"artist": "Al Green",
+"from": 1967,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Hi Records",
+"songs": "Let's Stay Together · Love and Happiness · Tired of Being Alone"
+},
+{
+"artist": "Marvin Gaye",
+"from": 1957,
+"to": "1984",
+"end_year": 1984,
+"active": "no",
+"scenes": "Motown; Norman Whitfield",
+"songs": "What's Going On · I Heard It Through the Grapevine · Let's Get It On"
+},
+{
+"artist": "Sam Cooke",
+"from": 1950,
+"to": "1964",
+"end_year": 1964,
+"active": "no",
+"scenes": "Sam Cooke circle",
+"songs": "A Change Is Gonna Come · Bring It On Home to Me · Having a Party"
+},
+{
+"artist": "Etta James",
+"from": 1954,
+"to": "2012",
+"end_year": 2012,
+"active": "no",
+"scenes": "Chicago; Muscle Shoals",
+"songs": "At Last · I'd Rather Go Blind · Tell Mama"
+},
+{
+"artist": "Commodores",
+"from": 1968,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Motown",
+"songs": "Easy · Brick House · Machine Gun"
+},
+{
+"artist": "Stevie Wonder",
+"from": 1961,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Motown",
+"songs": "Superstition · Higher Ground · Sir Duke"
+},
+{
+"artist": "The Spinners",
+"from": 1954,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Motown; Philadelphia; Atlantic",
+"songs": "Could It Be I'm Falling in Love · I'll Be Around · The Rubberband Man"
+},
+{
+"artist": "Four Tops",
+"from": 1953,
+"to": "2024",
+"end_year": 2024,
+"active": "no",
+"scenes": "Motown",
+"songs": "Reach Out I'll Be There · I Can't Help Myself · Bernadette"
+},
+{
+"artist": "The Emotions",
+"from": 1968,
+"to": "1985",
+"end_year": 1985,
+"active": "no",
+"scenes": "Stax; Chicago; Boogie & disco",
+"songs": "Best of My Love · So I Can Love You · Don't Ask My Neighbors"
+},
+{
+"artist": "Peaches & Herb",
+"from": 1966,
+"to": "1983",
+"end_year": 1983,
+"active": "no",
+"scenes": "Boogie & disco",
+"songs": "Reunited · Shake Your Groove Thing"
+},
+{
+"artist": "Lou Rawls",
+"from": 1956,
+"to": "2006",
+"end_year": 2006,
+"active": "no",
+"scenes": "Philadelphia; Sam Cooke circle",
+"songs": "You'll Never Find Another Love Like Mine · Love Is a Hurtin' Thing · Dead End Street"
+},
+{
+"artist": "The Brothers Johnson",
+"from": 1975,
+"to": "1984",
+"end_year": 1984,
+"active": "no",
+"scenes": "California; Boogie & disco",
+"songs": "Strawberry Letter 23 · Stomp! · I'll Be Good to You"
+},
+{
+"artist": "McFadden & Whitehead",
+"from": 1970,
+"to": "2004",
+"end_year": 2004,
+"active": "no",
+"scenes": "Philadelphia; Boogie & disco",
+"songs": "Ain't No Stoppin' Us Now"
+},
+{
+"artist": "The Whispers",
+"from": 1963,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "California; Boogie & disco",
+"songs": "And the Beat Goes On · Rock Steady · Lady"
+},
+{
+"artist": "A Taste of Honey",
+"from": 1971,
+"to": "1984",
+"end_year": 1984,
+"active": "no",
+"scenes": "California; Boogie & disco",
+"songs": "Boogie Oogie Oogie · Sukiyaki"
+},
+{
+"artist": "Evelyn \"Champagne\" King",
+"from": 1977,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Philadelphia; Boogie & disco",
+"songs": "Shame · Love Come Down · I'm in Love"
+},
+{
+"artist": "Shalamar",
+"from": 1977,
+"to": "1990",
+"end_year": 1990,
+"active": "no",
+"scenes": "California; Boogie & disco",
+"songs": "A Night to Remember · The Second Time Around · Make That Move"
+},
+{
+"artist": "Patrice Rushen",
+"from": 1974,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "California; Jazz-funk",
+"songs": "Forget Me Nots · Haven't You Heard · Remind Me"
+},
+{
+"artist": "Marlena Shaw",
+"from": 1966,
+"to": "2024",
+"end_year": 2024,
+"active": "no",
+"scenes": "Chicago; Jazz-funk; Hip-hop samples",
+"songs": "California Soul · Woman of the Ghetto · Go Away Little Boy"
+},
+{
+"artist": "Linda Lyndell",
+"from": 1966,
+"to": "1972",
+"end_year": 1972,
+"active": "no",
+"scenes": "Stax; Hip-hop samples",
+"songs": "What a Man"
+},
+{
+"artist": "Shuggie Otis",
+"from": 1969,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "California; Hip-hop samples",
+"songs": "Strawberry Letter 23 · Inspiration Information · Aht Uh Mi Hed"
+},
+{
+"artist": "Cymande",
+"from": 1971,
+"to": "1976",
+"end_year": 1976,
+"active": "no",
+"scenes": "UK; Hip-hop samples",
+"songs": "Bra · Dove · The Message"
+},
+{
+"artist": "Gil Scott-Heron",
+"from": 1970,
+"to": "2011",
+"end_year": 2011,
+"active": "no",
+"scenes": "Jazz-funk; Hip-hop samples",
+"songs": "The Revolution Will Not Be Televised · The Bottle · Home Is Where the Hatred Is"
+},
+{
+"artist": "Camille Yarbrough",
+"from": 1975,
+"to": "1980",
+"end_year": 1980,
+"active": "no",
+"scenes": "Hip-hop samples",
+"songs": "Take Yo' Praise"
+},
+{
+"artist": "Baby Huey",
+"from": 1963,
+"to": "1970",
+"end_year": 1970,
+"active": "no",
+"scenes": "Chicago; Hip-hop samples",
+"songs": "Hard Times · Listen to Me · Mighty Mighty"
+},
+{
+"artist": "Sam & Dave",
+"from": 1961,
+"to": "1981",
+"end_year": 1981,
+"active": "no",
+"scenes": "Stax; Atlantic",
+"songs": "Soul Man · Hold On, I'm Comin' · When Something Is Wrong with My Baby"
+},
+{
+"artist": "Booker T. & the M.G.'s",
+"from": 1962,
+"to": "1971",
+"end_year": 1971,
+"active": "no",
+"scenes": "Stax",
+"songs": "Green Onions · Time Is Tight · Hang 'Em High"
+},
+{
+"artist": "Eddie Floyd",
+"from": 1955,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Stax",
+"songs": "Knock on Wood · Big Bird · I've Never Found a Girl"
+},
+{
+"artist": "Martha & the Vandellas",
+"from": 1957,
+"to": "1972",
+"end_year": 1972,
+"active": "no",
+"scenes": "Motown",
+"songs": "Dancing in the Street · Heat Wave · Nowhere to Run"
+},
+{
+"artist": "Jackie Wilson",
+"from": 1953,
+"to": "1975",
+"end_year": 1975,
+"active": "no",
+"scenes": "Chicago",
+"songs": "(Your Love Keeps Lifting Me) Higher and Higher · Lonely Teardrops · Reet Petite"
+},
+{
+"artist": "The Contours",
+"from": 1959,
+"to": "1968",
+"end_year": 1968,
+"active": "no",
+"scenes": "Motown",
+"songs": "Do You Love Me · Just a Little Misunderstanding"
+},
+{
+"artist": "Average White Band",
+"from": 1972,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "UK; Atlantic; Jazz-funk",
+"songs": "Pick Up the Pieces · Cut the Cake · Let's Go Round Again"
+},
+{
+"artist": "Rufus & Chaka Khan",
+"from": 1972,
+"to": "1983",
+"end_year": 1983,
+"active": "no",
+"scenes": "California",
+"songs": "Tell Me Something Good · Ain't Nobody · Sweet Thing"
+},
+{
+"artist": "Tower of Power",
+"from": 1968,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "California; Jazz-funk",
+"songs": "What Is Hip? · So Very Hard to Go · You're Still a Young Man"
+},
+{
+"artist": "Tom Browne",
+"from": 1979,
+"to": "2000",
+"end_year": 2000,
+"active": "no",
+"scenes": "Jazz-funk",
+"songs": "Funkin' for Jamaica (N.Y.) · Thighs High"
+},
+{
+"artist": "The Crusaders",
+"from": 1960,
+"to": "1987",
+"end_year": 1987,
+"active": "no",
+"scenes": "California; Jazz-funk",
+"songs": "Street Life · Put It Where You Want It · Keep That Same Old Feeling"
+},
+{
+"artist": "Sharon Jones & the Dap-Kings",
+"from": 1996,
+"to": "2016",
+"end_year": 2016,
+"active": "no",
+"scenes": "Modern revival",
+"songs": "100 Days, 100 Nights · I Learned the Hard Way · Retreat!"
+},
+{
+"artist": "Lee Fields",
+"from": 1969,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Modern revival; James Brown circle",
+"songs": "Let's Talk It Over · Sentimental Fool"
+},
+{
+"artist": "Lee Fields & the Expressions",
+"from": 2009,
+"to": "2019",
+"end_year": 2019,
+"active": "no",
+"scenes": "Modern revival",
+"songs": "Faithful Man · Ladies · Wish You Were Here"
+},
+{
+"artist": "Saun & Starr",
+"from": 2015,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Modern revival",
+"songs": "Look Closer (Can't You See the Signs) · Hot Shot"
+},
+{
+"artist": "Darondo",
+"from": 1972,
+"to": "2013",
+"end_year": 2013,
+"active": "no",
+"scenes": "California; Modern revival; Hip-hop samples",
+"songs": "Didn't I · Let My People Go · Legs"
+},
+{
+"artist": "The James Hunter Six",
+"from": 2012,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Modern revival; UK",
+"songs": "Minute by Minute · I Don't Wanna Be Without You"
+},
+{
+"artist": "Lady Wray",
+"from": 1998,
+"to": "now",
+"end_year": 2026,
+"active": "yes",
+"scenes": "Modern revival",
+"songs": "Do It Again · Piece of Me · Guilty"
+}
+]
+}

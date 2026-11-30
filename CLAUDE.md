@@ -1,0 +1,27 @@
+# Soul & funk map
+
+A personal project: a map of ~113 soul and funk artists (years, scenes, key songs, who connects to whom) combined with my own vinyl collection from Discogs.
+
+## What's here
+
+- `data/artists.json` — one row per artist: `artist`, `from`, `to` ("now" or a year), `end_year`, `active`, `scenes` (separated by "; "), `songs` (separated by " · ").
+- `data/links.json` — direct links between artists: `id`, `from`, `to`, `kind`, `detail`.
+- `data/collection.json` — my records by artists on the map: `rid`, `artist`, `credited`, `title`, `year` (pressing year, not original release), `label`, `kind` (LP, 2xLP, 7", 12"), `reissue`, `format`, `folder`, `added`, `discogs_id`, `notes`.
+  All three files are `{"rows": [...]}`.
+- `data/original-list.txt` — my original artist list.
+- `data/raw/discogs-collection.csv` — my full Discogs export. Git-ignored: never commit it.
+- `scripts/build_artists_and_links.py` — the source of truth for artists and links. Edit the lists in this script, then run it to regenerate the JSON.
+- `scripts/build_collection.py` — matches a Discogs export to the artists and writes `data/collection.json`.
+- `reference/claude-ai-dashboard.html` — the first version of the dashboard, made on claude.ai. It only runs inside claude.ai's dashboard runtime (it uses `dash.data`, `dash.calc`, `dash.draw`), so treat it as a design reference, not working code.
+
+## Goal
+
+Turn the dashboard into a standalone static website that reads the JSON files in `data/` and can be hosted on GitHub Pages. Keep the features of the reference page:
+headline counts, scene filter and search, artists-per-scene chart, connections table, timeline, artist table, and the "Your crate" panel (vinyl-disc shelf, key songs ticked off, record cards with Discogs links, connected artists, "pull a random record").
+
+## How I like to work
+
+- I'm new to Claude Code and git: explain what you're about to do in plain words, and tell me which commands to run myself when that's useful for learning.
+- Commit in small steps with clear messages.
+- The artist facts were written from memory and are a draft. Don't invent new facts; if something needs checking, flag it.
+- Windows machine; Python is available through Anaconda.

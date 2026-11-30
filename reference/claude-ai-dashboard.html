@@ -1,0 +1,585 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.sfm{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.sfm-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.sfm-lede{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted)}
+.sfm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--cds-gap-md)}
+.sfm-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.sfm-kpi-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.sfm-kpi-val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:var(--cds-gap-xs)}
+.sfm-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.sfm-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md)}
+.sfm-controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center}
+.sfm-search{flex:1 1 200px;min-width:0;height:34px;padding:0 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);font:inherit}
+.sfm-btn{height:34px;padding:0 12px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);font:inherit;cursor:pointer}
+.sfm-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-lg)}
+.sfm-chart{position:relative;min-height:200px;width:100%}
+.sfm-chart svg{display:block;width:100%}
+.sfm-chart text{font-size:11px;fill:var(--cds-text-secondary)}
+.sfm-chart .sfm-lbl{fill:var(--color-fg)}
+.sfm-tip{position:absolute;pointer-events:none;z-index:2;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption);max-width:260px}
+.sfm-tip b{display:block;color:var(--color-fg)}
+.sfm-tip span{color:var(--cds-text-secondary)}
+.sfm-legend{display:flex;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.sfm-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.sfm-tablewrap{overflow-x:auto;max-height:520px;overflow-y:auto}
+.sfm-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption)}
+.sfm-table th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);padding:6px 8px;border-bottom:1px solid var(--color-border-line);position:sticky;top:0;background:var(--color-panel)}
+.sfm-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.sfm-table tbody tr{cursor:pointer}
+.sfm-table tbody tr:hover{background:var(--color-bg)}
+.sfm-table tr.sfm-on{outline:2px solid var(--cds-chart-reference);outline-offset:-2px}
+.sfm-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sfm-chip{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--color-border-line);white-space:nowrap}
+.sfm-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:var(--cds-pad-md) 0}
+.sfm-crate-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--cds-gap-sm)}
+.sfm-crate-name{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:var(--cds-gap-sm) 0 2px}
+.sfm-crate-stats{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.sfm-shelf{position:relative;margin:var(--cds-gap-md) 0}
+.sfm-shelf svg{display:block;width:100%}
+.sfm-shelf text{font-size:11px;fill:var(--cds-text-secondary)}
+.sfm-k{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-md) 0 var(--cds-gap-xs);font-weight:var(--cds-font-weight-medium)}
+.sfm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sfm-chip.sfm-have{border-color:var(--color-ok);color:var(--color-ok)}
+.sfm-chip.sfm-btnchip{cursor:pointer;background:var(--color-bg);font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg)}
+.sfm-chip.sfm-dim{color:var(--color-fg-muted)}
+.sfm-records{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--cds-gap-sm)}
+.sfm-rec{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:10px;background:var(--color-bg);min-width:0}
+.sfm-rec.sfm-spot{outline:2px solid var(--cds-chart-reference);outline-offset:-1px}
+.sfm-rec svg{flex:0 0 auto}
+.sfm-rec-t{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-body);line-height:1.3;overflow-wrap:anywhere}
+.sfm-rec-m{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.45;overflow-wrap:anywhere}
+.sfm-rec a{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+@media (prefers-reduced-motion:no-preference){.sfm-spin{transform-box:fill-box;transform-origin:center;animation:sfm-spin 1.8s linear infinite}@keyframes sfm-spin{to{transform:rotate(360deg)}}}
+@media print{.sfm-tablewrap{max-height:none;overflow:visible}.sfm-controls{display:none}}
+</style>
+
+<div class="sfm">
+  <header id="top">
+    <h1 class="sfm-title">Soul &amp; funk map</h1>
+    <p class="sfm-lede"><span data-draw="kpi" data-source="summary" data-field="artists" data-row="0" class="dash-skeleton">—</span> artists from <span data-draw="kpi" data-source="summary" data-field="first" data-row="0" class="dash-skeleton">—</span> to now, tied together by <span data-draw="kpi" data-source="summary" data-field="links" data-row="0" class="dash-skeleton">—</span> direct links and <span data-draw="kpi" data-source="summary" data-field="scenes" data-row="0" class="dash-skeleton">—</span> labels, studios and scenes. Your crates hold <span data-draw="ckpi" data-source="cratekpi" data-field="records" data-row="0" class="dash-skeleton">—</span> records by <span data-draw="ckpi" data-source="cratekpi" data-field="owned" data-row="0" class="dash-skeleton">—</span> of these artists.</p>
+  </header>
+
+  <section class="sfm-kpis" id="kpis">
+    <div class="sfm-card"><div class="sfm-kpi-label">Artists</div><div class="sfm-kpi-val" data-draw="kpi" data-source="summary" data-field="artists" data-row="0">—</div></div>
+    <div class="sfm-card"><div class="sfm-kpi-label">Scenes and labels</div><div class="sfm-kpi-val" data-draw="kpi" data-source="summary" data-field="scenes" data-row="0">—</div></div>
+    <div class="sfm-card"><div class="sfm-kpi-label">Direct links</div><div class="sfm-kpi-val" data-draw="kpi" data-source="summary" data-field="links" data-row="0">—</div></div>
+    <div class="sfm-card"><div class="sfm-kpi-label">Still active</div><div class="sfm-kpi-val" data-draw="kpi" data-source="summary" data-field="active" data-row="0">—</div></div>
+    <div class="sfm-card"><div class="sfm-kpi-label">Artists in your crates</div><div class="sfm-kpi-val" data-draw="ckpi" data-source="cratekpi" data-field="owned" data-row="0">—</div></div>
+  </section>
+
+  <section class="sfm-controls" id="filters">
+    <input class="sfm-search" id="sfm-q" type="search" placeholder="Search an artist or song" aria-label="Search artists and songs">
+    <select class="dash-select" data-draw="scene-select" aria-label="Scene" data-source="scenes"></select>
+    <button class="sfm-btn" id="sfm-clear" type="button">Clear filters</button>
+  </section>
+
+  <section class="sfm-card" id="crate">
+    <div class="sfm-crate-top">
+      <div>
+        <h2 class="sfm-h">Your crate</h2>
+        <p class="sfm-sub" style="margin:0">Click any artist on the page to pull out what you own by them.</p>
+      </div>
+      <button class="sfm-btn" id="sfm-dig" type="button">Pull a random record</button>
+    </div>
+    <div class="sfm-legend" style="margin-top:var(--cds-gap-md)"><span><span class="sfm-sw" data-draw="swatch" data-c="0"></span>Pressed during their career</span><span><span class="sfm-sw" data-draw="swatch" data-c="1"></span>Later reissue</span><span>Big disc = LP · small disc = single</span></div>
+    <div data-draw="crate" data-source="collection crates artists links" style="min-height:160px"></div>
+  </section>
+
+  <section class="sfm-two">
+    <div class="sfm-card" id="scenes">
+      <h2 class="sfm-h">Artists per scene</h2>
+      <p class="sfm-sub">Labels, studios, producers and circles. An artist can sit in more than one. Click a bar to filter.</p>
+      <div class="sfm-chart" data-draw="scenes-chart" data-source="scenes" style="min-height:420px"></div>
+    </div>
+    <div class="sfm-card" id="connections">
+      <h2 class="sfm-h">Connections <span data-draw="pick-label"></span></h2>
+      <p class="sfm-sub">Who wrote, produced or played for whom. Click an artist in the timeline or table to see only their links.</p>
+      <div class="sfm-tablewrap" style="max-height:420px">
+        <table class="sfm-table" data-source="links" data-row-key="id">
+          <thead><tr><th data-field="from">From</th><th data-field="to">To</th><th data-field="kind">How</th><th data-field="detail">Detail</th></tr></thead>
+          <tbody data-draw="links"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sfm-card" id="timeline">
+    <h2 class="sfm-h">Timeline</h2>
+    <p class="sfm-sub">From first records to death, breakup or today. Main runs only; later reunions aren't shown.</p>
+    <div class="sfm-legend"><span><span class="sfm-sw" style="background:var(--cds-chart-muted)"></span>Ended</span><span><span class="sfm-sw" data-draw="swatch" data-c="0"></span>Still active</span><span>● number = records you own</span></div>
+    <div class="sfm-chart" data-draw="timeline" data-source="artists crates" style="min-height:300px"></div>
+  </section>
+
+  <section class="sfm-card" id="artists">
+    <h2 class="sfm-h">Artists and key songs</h2>
+    <p class="sfm-sub">The first song is the one to start with.</p>
+    <div class="sfm-tablewrap">
+      <table class="sfm-table" data-source="artists" data-row-key="artist">
+        <thead><tr><th data-field="artist">Artist</th><th data-field="from">From</th><th data-field="to">To</th><th data-field="scenes">Scenes</th><th data-field="songs">Key songs</th><th data-source="crates" data-field="records">In crate</th></tr></thead>
+        <tbody data-draw="artist-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="notes">
+    <summary>About this data</summary>
+    <p class="sfm-sub" style="margin-top:var(--cds-gap-sm)">Years, scenes, songs and links were written from general music knowledge, not looked up record by record, so treat them as a draft to check. Years are first records to death, breakup or today; groups that split and reformed show their main run. Your crate comes from your Discogs collection export of 30 November 2026: only records credited to artists on this map are included, matched by name (duets count for both artists). The year is the year of that pressing, so reissues show their reissue year.</p>
+  </details>
+</div>
+
+<script>
+dash.calc('summary', {
+  inputs: ['artists', 'links'],
+  title: 'Headline counts',
+  description: 'Artists, distinct scenes, links, artists still active, and the earliest start year.',
+  fn: (artists, links) => {
+    const scenes = new Set();
+    artists.forEach((a) => String(a.scenes || '').split('; ').forEach((s) => s && scenes.add(s)));
+    return [{
+      artists: artists.length,
+      scenes: scenes.size,
+      links: links.length,
+      active: artists.filter((a) => a.active === 'yes').length,
+      first: artists.length ? Math.min(...artists.map((a) => +a.from)) : null,
+    }];
+  },
+});
+dash.calc('scenes', {
+  inputs: ['artists'],
+  title: 'Artists per scene',
+  description: 'How many artists sit in each scene; an artist can count in several.',
+  fn: (artists) => {
+    const m = new Map();
+    artists.forEach((a) => String(a.scenes || '').split('; ').forEach((s) => s && m.set(s, (m.get(s) || 0) + 1)));
+    return [...m].map(([scene, count]) => ({ scene, artists: count })).sort((a, b) => b.artists - a.artists || a.scene.localeCompare(b.scene));
+  },
+});
+
+dash.calc('crates', {
+  inputs: ['collection'],
+  title: 'Records you own per artist',
+  description: 'Your records counted per artist, split into LPs, singles and reissues.',
+  fn: (collection) => {
+    const m = new Map();
+    collection.forEach((r) => {
+      const o = m.get(r.artist) || { artist: r.artist, records: 0, lps: 0, singles: 0, reissues: 0 };
+      o.records += 1;
+      if (String(r.kind).includes('LP')) o.lps += 1; else o.singles += 1;
+      if (r.reissue === 'yes') o.reissues += 1;
+      m.set(r.artist, o);
+    });
+    return [...m.values()].sort((a, b) => b.records - a.records || a.artist.localeCompare(b.artist));
+  },
+});
+dash.calc('cratekpi', {
+  inputs: ['collection', 'artists'],
+  title: 'Your crates at a glance',
+  description: 'How many records you own by artists on the map, and how many of the map\'s artists you own anything by.',
+  fn: (collection, artists) => {
+    const onMap = new Set(artists.map((a) => a.artist));
+    const owned = new Set(collection.map((r) => r.artist).filter((a) => onMap.has(a)));
+    return [{ records: collection.length, owned: owned.size, artists: artists.length }];
+  },
+});
+
+window.SFM = { scene: '', q: '', pick: '', spot: '' };
+window.SFM.redraw = () => ['scene-select', 'scenes-chart', 'timeline', 'artist-table', 'links', 'pick-label', 'crate'].forEach((n) => dash.draw(n));
+window.SFM.enc = (v) => String(v).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+window.SFM.showCrate = () => { document.querySelectorAll('#crate').forEach((c) => c.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
+window.SFM.disc = (parent, cx, cy, r, color, spin) => {
+  const g = parent.append('g').attr('transform', `translate(${cx},${cy})`);
+  const inner = g.append('g').attr('class', spin ? 'sfm-spin' : null);
+  inner.append('circle').attr('r', r).style('fill', '#161616').style('stroke', 'var(--color-border-line)');
+  [0.82, 0.66].forEach((k) => inner.append('circle').attr('r', r * k).style('fill', 'none').style('stroke', 'rgba(255,255,255,0.13)').style('stroke-width', 0.8));
+  inner.append('circle').attr('r', r * 0.38).style('fill', color);
+  inner.append('circle').attr('r', r * 0.38).attr('cx', 0).attr('cy', 0).style('fill', 'none').style('stroke', 'rgba(255,255,255,0.35)').style('stroke-dasharray', `${r * 0.5} ${r * 3}`).style('stroke-width', 1);
+  inner.append('circle').attr('r', Math.max(1, r * 0.07)).style('fill', 'var(--color-panel)');
+  return g;
+};
+window.SFM.match = (a) => {
+  const s = window.SFM;
+  if (s.scene && !String(a.scenes || '').split('; ').includes(s.scene)) return false;
+  if (s.q) {
+    const q = s.q.toLowerCase();
+    if (!(String(a.artist).toLowerCase().includes(q) || String(a.songs || '').toLowerCase().includes(q))) return false;
+  }
+  return true;
+};
+window.SFM.setPick = (name) => {
+  window.SFM.pick = window.SFM.pick === name ? '' : name;
+  window.SFM.spot = '';
+  window.SFM.redraw();
+  if (window.SFM.pick) window.SFM.showCrate();
+};
+window.SFM.setScene = (scene) => { window.SFM.scene = window.SFM.scene === scene ? '' : scene; window.SFM.redraw(); };
+</script>
+
+<script>
+dash.draw('kpi', (el) => {
+  const s = dash.data('summary');
+  el.classList.toggle('dash-skeleton', s.status === 'loading');
+  const row = s.status === 'ok' && s.data && s.data[0];
+  const v = row ? row[el.dataset.field] : null;
+  el.textContent = v == null ? '—' : String(v);
+});
+
+dash.draw('swatch', (el) => { el.style.background = dash.colors[+(el.dataset.c || 0)]; });
+
+dash.draw('ckpi', (el) => {
+  const s = dash.data('cratekpi');
+  el.classList.toggle('dash-skeleton', s.status === 'loading');
+  const row = s.status === 'ok' && s.data && s.data[0];
+  const v = row ? row[el.dataset.field] : null;
+  el.textContent = v == null ? '—' : String(v);
+});
+
+dash.draw('scene-select', (sel) => {
+  const g = dash.data('scenes');
+  const rows = g.status === 'ok' ? g.data : [];
+  sel.replaceChildren(new Option('All scenes', ''), ...rows.map((r) => new Option(r.scene, r.scene)));
+  sel.value = window.SFM.scene;
+  sel.onchange = () => { window.SFM.scene = sel.value; window.SFM.redraw(); };
+});
+
+dash.draw('pick-label', (el) => {
+  el.textContent = window.SFM.pick ? '· ' + window.SFM.pick : '';
+});
+
+dash.draw('scenes-chart', (el) => {
+  const g = dash.data('scenes');
+  el.replaceChildren();
+  if (g.status !== 'ok') {
+    el.classList.toggle('dash-skeleton', g.status === 'loading');
+    if (g.status === 'error') el.textContent = "Couldn't load the scenes.";
+    return;
+  }
+  el.classList.remove('dash-skeleton');
+  const rows = g.data;
+  const W = Math.max(260, el.clientWidth || 400);
+  const rowH = 20;
+  const H = rows.length * rowH + 4;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Bar chart of how many artists sit in each scene');
+  const lbl = svg.append('g');
+  const tmp = lbl.selectAll('text').data(rows).join('text').attr('class', 'sfm-lbl').text((d) => d.scene);
+  let labelW = 0;
+  tmp.each(function () { labelW = Math.max(labelW, this.getComputedTextLength()); });
+  labelW = Math.min(labelW + 10, W * 0.45);
+  const x = d3.scaleLinear([0, d3.max(rows, (d) => d.artists) || 1], [labelW, W - 28]);
+  tmp.attr('x', labelW - 8).attr('y', (d, i) => i * rowH + 14).attr('text-anchor', 'end')
+    .style('font-weight', (d) => d.scene === window.SFM.scene ? 500 : 400);
+  const bars = svg.append('g').selectAll('g').data(rows).join('g').style('cursor', 'pointer')
+    .on('click', (e, d) => window.SFM.setScene(d.scene));
+  bars.append('rect').attr('x', 0).attr('y', (d, i) => i * rowH).attr('width', W).attr('height', rowH).attr('fill', 'transparent');
+  bars.append('rect').attr('x', labelW).attr('y', (d, i) => i * rowH + 4).attr('height', 12).attr('rx', 3)
+    .attr('width', (d) => Math.max(1, x(d.artists) - labelW))
+    .style('fill', (d) => (!window.SFM.scene || d.scene === window.SFM.scene) ? dash.colors[0] : 'var(--cds-chart-muted)');
+  bars.append('text').attr('x', (d) => x(d.artists) + 4).attr('y', (d, i) => i * rowH + 14).text((d) => d.artists);
+});
+
+dash.draw('timeline', (el) => {
+  const g = dash.data('artists');
+  el.replaceChildren();
+  if (g.status !== 'ok') {
+    el.classList.toggle('dash-skeleton', g.status === 'loading');
+    if (g.status === 'error') el.textContent = "Couldn't load the artists.";
+    return;
+  }
+  el.classList.remove('dash-skeleton');
+  const rows = g.data.filter(window.SFM.match).sort((a, b) => a.from - b.from || String(a.artist).localeCompare(b.artist));
+  if (!rows.length) { const p = document.createElement('p'); p.className = 'sfm-empty'; p.textContent = 'No artists match these filters.'; el.append(p); return; }
+  const W = Math.max(300, el.clientWidth || 600);
+  const rowH = 16, top = 22;
+  const H = rows.length * rowH + top + 4;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+    .attr('role', 'img').attr('aria-label', 'Timeline of each artist\'s active years');
+  const labelW = Math.min(200, W * 0.36);
+  const x = d3.scaleLinear([1945, 2027], [labelW, W - 34]);
+  const cr = dash.data('crates');
+  const own = new Map(cr.status === 'ok' ? cr.data.map((c) => [c.artist, c.records]) : []);
+  const decades = d3.range(1950, 2030, 10);
+  svg.append('g').selectAll('line').data(decades).join('line')
+    .attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', top - 4).attr('y2', H)
+    .style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data(decades.filter((d, i) => W > 520 || i % 2 === 0)).join('text')
+    .attr('x', (d) => x(d)).attr('y', 12).attr('text-anchor', 'middle').text((d) => d);
+  const maxChars = Math.floor(labelW / 6.2);
+  const tip = document.createElement('div');
+  tip.className = 'sfm-tip'; tip.hidden = true; el.append(tip);
+  const r = svg.append('g').selectAll('g').data(rows).join('g').style('cursor', 'pointer')
+    .attr('transform', (d, i) => `translate(0,${top + i * rowH})`);
+  r.append('rect').attr('x', 0).attr('width', W).attr('height', rowH).attr('fill', 'transparent');
+  r.append('text').attr('class', 'sfm-lbl').attr('x', labelW - 6).attr('y', 12).attr('text-anchor', 'end')
+    .style('font-weight', (d) => d.artist === window.SFM.pick ? 500 : 400)
+    .text((d) => d.artist.length > maxChars ? d.artist.slice(0, maxChars - 1) + '…' : d.artist);
+  r.append('rect').attr('x', (d) => x(+d.from)).attr('y', 4).attr('height', 9).attr('rx', 2)
+    .attr('width', (d) => Math.max(2, x(Math.min(+d.end_year, 2026) + 1) - x(+d.from)))
+    .style('fill', (d) => d.active === 'yes' ? dash.colors[0] : 'var(--cds-chart-muted)')
+    .style('opacity', (d) => window.SFM.pick && d.artist !== window.SFM.pick ? 0.35 : 1);
+  r.filter((d) => own.get(d.artist)).each(function (d) {
+    const xe = x(Math.min(+d.end_year, 2026) + 1) + 8;
+    window.SFM.disc(d3.select(this), xe, 8.5, 5.5, dash.colors[0], false);
+    d3.select(this).append('text').attr('x', xe + 8).attr('y', 12).text(own.get(d.artist));
+  });
+  r.on('mousemove', (e, d) => {
+    tip.replaceChildren();
+    const b = document.createElement('b'); b.textContent = d.artist;
+    const s1 = document.createElement('span'); s1.textContent = `${d.from}–${d.to}`;
+    const s2 = document.createElement('div'); s2.style.color = 'var(--cds-text-secondary)'; s2.textContent = d.scenes;
+    const s3 = document.createElement('div'); s3.style.color = 'var(--cds-text-secondary)';
+    s3.textContent = own.get(d.artist) ? `${own.get(d.artist)} in your crate · click to open` : 'Not in your crate yet';
+    tip.append(b, s1, s2, s3);
+    tip.hidden = false;
+    const [mx, my] = d3.pointer(e, el);
+    const tw = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(0, mx + 12), el.clientWidth - tw) + 'px';
+    tip.style.top = (my + 14) + 'px';
+  }).on('mouseleave', () => { tip.hidden = true; })
+    .on('click', (e, d) => window.SFM.setPick(d.artist));
+});
+
+dash.draw('artist-table', (tb) => {
+  const g = dash.data('artists');
+  tb.replaceChildren();
+  const msg = (t) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.className = 'sfm-empty'; td.textContent = t; tr.append(td); tb.append(tr); };
+  if (g.status !== 'ok') { if (g.status === 'error') msg("Couldn't load the artists."); else if (g.status === 'loading') msg('Loading…'); return; }
+  const cr = dash.data('crates');
+  const own = new Map(cr.status === 'ok' ? cr.data.map((c) => [c.artist, c.records]) : []);
+  const rows = g.data.filter(window.SFM.match).sort((a, b) => a.from - b.from || String(a.artist).localeCompare(b.artist));
+  if (!rows.length) { msg('No artists match these filters.'); return; }
+  rows.forEach((a) => {
+    const tr = document.createElement('tr');
+    if (a.artist === window.SFM.pick) tr.className = 'sfm-on';
+    [['artist', ''], ['from', 'sfm-num'], ['to', 'sfm-num'], ['scenes', ''], ['songs', '']].forEach(([k, c]) => {
+      const td = document.createElement('td'); if (c) td.className = c;
+      td.textContent = String(a[k] ?? '').replace(/; /g, k === 'scenes' ? ' · ' : '; ');
+      if (k === 'artist') td.style.fontWeight = 500;
+      tr.append(td);
+    });
+    const tdc = document.createElement('td'); tdc.className = 'sfm-num';
+    tdc.textContent = own.get(a.artist) ? String(own.get(a.artist)) : '';
+    tr.append(tdc);
+    tr.addEventListener('click', () => window.SFM.setPick(a.artist));
+    tb.append(tr);
+  });
+});
+
+dash.draw('links', (tb) => {
+  const g = dash.data('links');
+  const ga = dash.data('artists');
+  tb.replaceChildren();
+  const msg = (t) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 4; td.className = 'sfm-empty'; td.textContent = t; tr.append(td); tb.append(tr); };
+  if (g.status !== 'ok') { if (g.status === 'error') msg("Couldn't load the connections."); else if (g.status === 'loading') msg('Loading…'); return; }
+  const s = window.SFM;
+  let rows = g.data;
+  if (s.pick) rows = rows.filter((l) => l.from === s.pick || l.to === s.pick);
+  else if ((s.scene || s.q) && ga.status === 'ok') {
+    const ok = new Set(ga.data.filter(s.match).map((a) => a.artist));
+    rows = rows.filter((l) => ok.has(l.from) || ok.has(l.to));
+  }
+  if (!rows.length) { msg(s.pick ? 'No direct links for this artist yet.' : 'No links match these filters.'); return; }
+  rows.forEach((l) => {
+    const tr = document.createElement('tr'); tr.dataset.key = l.id;
+    ['from', 'to', 'kind', 'detail'].forEach((k) => {
+      const td = document.createElement('td');
+      if (k === 'kind') { const c = document.createElement('span'); c.className = 'sfm-chip'; c.textContent = l.kind; td.append(c); }
+      else td.textContent = l[k];
+      if (k === 'from' || k === 'to') { td.style.fontWeight = 500; td.style.cursor = 'pointer'; td.addEventListener('click', () => window.SFM.setPick(l[k])); }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+});
+
+dash.draw('crate', (el) => {
+  const S = window.SFM;
+  const col = dash.data('collection'), cr = dash.data('crates'), ar = dash.data('artists'), lk = dash.data('links');
+  el.replaceChildren();
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  if (col.status !== 'ok' || cr.status !== 'ok' || ar.status !== 'ok') {
+    const bad = [col, cr, ar].some((d) => d.status === 'error');
+    el.append(mk('p', 'sfm-empty', bad ? "Couldn't load your crate." : 'Opening the crate…'));
+    return;
+  }
+  const own = new Map(cr.data.map((c) => [c.artist, c]));
+  const chipBtn = (name, extra, dim) => {
+    const b = mk('button', 'sfm-chip sfm-btnchip' + (dim ? ' sfm-dim' : ''), name + (extra ? ' · ' + extra : ''));
+    b.type = 'button';
+    b.addEventListener('click', () => S.setPick(name));
+    return b;
+  };
+
+  if (!S.pick) {
+    el.append(mk('p', 'sfm-k', 'Your deepest crates'));
+    const wrap = mk('div', 'sfm-chips');
+    cr.data.slice(0, 10).forEach((c) => {
+      const b = chipBtn(c.artist, String(c.records));
+      b.dataset.source = 'crates'; b.dataset.field = 'records'; b.dataset.where = 'artist=' + S.enc(c.artist);
+      wrap.append(b);
+    });
+    el.append(wrap);
+    const missing = ar.data.filter((a) => !own.has(a.artist)).map((a) => a.artist);
+    if (missing.length) {
+      el.append(mk('p', 'sfm-k', 'Not in your crates yet'));
+      const w2 = mk('div', 'sfm-chips');
+      missing.forEach((n) => w2.append(chipBtn(n, '', true)));
+      el.append(w2);
+    }
+    return;
+  }
+
+  const artist = ar.data.find((a) => a.artist === S.pick);
+  const recs = col.data.filter((r) => r.artist === S.pick)
+    .sort((a, b) => (a.year || 9999) - (b.year || 9999) || String(a.title).localeCompare(b.title));
+  const c = own.get(S.pick);
+
+  el.append(mk('h3', 'sfm-crate-name', S.pick));
+  const stats = mk('div', 'sfm-crate-stats');
+  if (c) {
+    const num = (field, word) => {
+      const s = mk('span', null, String(c[field]));
+      s.dataset.source = 'crates'; s.dataset.field = field; s.dataset.where = 'artist=' + S.enc(S.pick);
+      stats.append(s, document.createTextNode(' ' + word));
+    };
+    num('records', c.records === 1 ? 'record' : 'records'); stats.append(document.createTextNode(' · '));
+    num('lps', c.lps === 1 ? 'LP' : 'LPs'); stats.append(document.createTextNode(' · '));
+    num('singles', c.singles === 1 ? 'single' : 'singles'); stats.append(document.createTextNode(' · '));
+    num('reissues', c.reissues === 1 ? 'reissue' : 'reissues');
+  } else {
+    stats.textContent = 'Nothing by this artist in your crates yet.';
+  }
+  if (artist) stats.append(document.createTextNode(`  ·  active ${artist.from}–${artist.to}`));
+  el.append(stats);
+
+  if (recs.length && artist) {
+    const shelf = mk('div', 'sfm-shelf');
+    el.append(shelf);
+    const W = Math.max(280, el.clientWidth || 600);
+    const dated = recs.filter((r) => r.year);
+    const y0 = Math.min(+artist.from, ...dated.map((r) => +r.year)) - 1;
+    const y1 = Math.min(2027, Math.max(+artist.end_year + 1, ...dated.map((r) => +r.year + 1)) + 1);
+    const x = d3.scaleLinear([y0, y1], [18, W - 18]);
+    const stacks = new Map();
+    const placed = dated.map((r) => {
+      const n = stacks.get(r.year) || 0; stacks.set(r.year, n + 1);
+      return { r, i: n, big: String(r.kind).includes('LP') };
+    });
+    const maxStack = Math.max(1, ...stacks.values());
+    const step = 26, base = 16;
+    const H = base + maxStack * step + 26;
+    const svg = d3.select(shelf).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', `Your records by ${S.pick}, placed by pressing year against the years the artist was active`);
+    svg.append('rect').attr('x', x(+artist.from)).attr('y', 4).attr('height', H - 30)
+      .attr('width', Math.max(2, x(Math.min(+artist.end_year, 2026) + 1) - x(+artist.from))).attr('rx', 6)
+      .style('fill', dash.colors[0]).style('opacity', 0.1);
+    svg.append('text').attr('x', x(+artist.from) + 6).attr('y', 16).text('active years');
+    const ax = svg.append('g').attr('transform', `translate(0,${H - 22})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.min(10, Math.floor(W / 70)))).tickFormat(d3.format('d')).tickSizeOuter(0));
+    ax.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)');
+    const tip = mk('div', 'sfm-tip'); tip.hidden = true; shelf.append(tip);
+    placed.forEach((p) => {
+      const rr = p.big ? 12 : 8;
+      const cy = H - 22 - 14 - p.i * step;
+      const color = p.r.reissue === 'yes' ? dash.colors[1] : dash.colors[0];
+      const g = window.SFM.disc(svg, x(+p.r.year), cy, rr, color, p.r.rid === S.spot);
+      g.style('cursor', 'pointer')
+        .on('mousemove', (e) => {
+          tip.replaceChildren(mk('b', null, p.r.title), mk('span', null, `${p.r.year} · ${p.r.kind} · ${p.r.label}`));
+          tip.hidden = false;
+          const [mx, my] = d3.pointer(e, shelf);
+          tip.style.left = Math.min(Math.max(0, mx + 12), shelf.clientWidth - tip.offsetWidth) + 'px';
+          tip.style.top = Math.max(0, my - 50) + 'px';
+        })
+        .on('mouseleave', () => { tip.hidden = true; })
+        .on('click', () => { S.spot = p.r.rid; dash.draw('crate'); });
+    });
+  }
+
+  if (artist) {
+    const norm = (s) => String(s).toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const titles = recs.map((r) => norm(r.title));
+    const songs = String(artist.songs || '').split(' · ').filter(Boolean);
+    el.append(mk('p', 'sfm-k', recs.length ? 'Key songs: ✓ means a record of yours carries that title' : 'Start digging with'));
+    const w = mk('div', 'sfm-chips');
+    songs.forEach((s) => {
+      const k = norm(s);
+      const have = k && titles.some((t) => t.includes(k) || (t.length > 3 && k.includes(t)));
+      w.append(mk('span', 'sfm-chip' + (have ? ' sfm-have' : ''), (have ? '✓ ' : '') + s));
+    });
+    el.append(w);
+  }
+
+  if (recs.length) {
+    el.append(mk('p', 'sfm-k', 'On your shelf'));
+    const grid = mk('div', 'sfm-records');
+    recs.forEach((r) => {
+      const card = mk('div', 'sfm-rec' + (r.rid === S.spot ? ' sfm-spot' : ''));
+      card.id = 'rec-' + r.rid;
+      const big = String(r.kind).includes('LP');
+      const sv = d3.create('svg').attr('width', 46).attr('height', 46).attr('viewBox', '-23 -23 46 46').attr('aria-hidden', 'true');
+      window.SFM.disc(sv, 0, 0, big ? 21 : 14, r.reissue === 'yes' ? dash.colors[1] : dash.colors[0], r.rid === S.spot);
+      const body = mk('div'); body.style.minWidth = '0';
+      const t = mk('div', 'sfm-rec-t', r.title);
+      t.dataset.source = 'collection'; t.dataset.field = 'title'; t.dataset.where = 'rid=' + S.enc(r.rid);
+      body.append(t);
+      const yr = mk('span', null, r.year ? String(r.year) : 'Year unknown');
+      if (r.year) { yr.dataset.source = 'collection'; yr.dataset.field = 'year'; yr.dataset.where = 'rid=' + S.enc(r.rid); }
+      const m1 = mk('div', 'sfm-rec-m'); m1.append(yr, document.createTextNode(' · ' + r.label));
+      body.append(m1);
+      body.append(mk('div', 'sfm-rec-m', r.format + (r.reissue === 'yes' ? ' · reissue' : '')));
+      if (r.credited && r.credited.toLowerCase() !== String(r.artist).toLowerCase()) body.append(mk('div', 'sfm-rec-m', 'Credited to ' + r.credited));
+      const extra = [r.folder ? 'Folder: ' + r.folder : '', r.added ? 'Added ' + r.added : '', r.notes || ''].filter(Boolean).join(' · ');
+      if (extra) body.append(mk('div', 'sfm-rec-m', extra));
+      if (/^\d+$/.test(String(r.discogs_id))) {
+        const a = mk('a', null, 'View on Discogs');
+        a.href = 'https://www.discogs.com/release/' + r.discogs_id; a.target = '_blank'; a.rel = 'noopener';
+        body.append(a);
+      }
+      card.append(sv.node(), body);
+      card.addEventListener('click', (e) => { if (e.target.tagName !== 'A') { S.spot = r.rid; dash.draw('crate'); } });
+      grid.append(card);
+    });
+    el.append(grid);
+  }
+
+  if (lk.status === 'ok') {
+    const others = [];
+    lk.data.forEach((l) => {
+      if (l.from === S.pick && !others.includes(l.to)) others.push(l.to);
+      if (l.to === S.pick && !others.includes(l.from)) others.push(l.from);
+    });
+    if (others.length) {
+      el.append(mk('p', 'sfm-k', 'Connected artists, and what you own by them'));
+      const w = mk('div', 'sfm-chips');
+      others.sort((a, b) => ((own.get(b) || {}).records || 0) - ((own.get(a) || {}).records || 0))
+        .forEach((n) => w.append(chipBtn(n, own.get(n) ? String(own.get(n).records) : 'dig next', !own.get(n))));
+      el.append(w);
+    }
+  }
+});
+</script>
+
+<script>
+document.querySelectorAll('#sfm-dig').forEach((b) => {
+  b.addEventListener('click', () => {
+    const col = dash.data('collection');
+    if (col.status !== 'ok' || !col.data.length) return;
+    const r = col.data[Math.floor(Math.random() * col.data.length)];
+    window.SFM.pick = r.artist; window.SFM.spot = r.rid;
+    window.SFM.redraw();
+    document.querySelectorAll('#crate').forEach((c) => c.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+  });
+});
+document.querySelectorAll('#sfm-q').forEach((inp) => {
+  inp.addEventListener('input', () => { window.SFM.q = inp.value.trim(); window.SFM.redraw(); });
+});
+document.querySelectorAll('#sfm-clear').forEach((b) => {
+  b.addEventListener('click', () => {
+    window.SFM.scene = ''; window.SFM.q = ''; window.SFM.pick = '';
+    document.querySelectorAll('#sfm-q').forEach((i) => { i.value = ''; });
+    window.SFM.redraw();
+  });
+});
+</script>

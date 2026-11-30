@@ -1,0 +1,459 @@
+{
+"rows": [
+{
+"id": "L01",
+"from": "Isaac Hayes",
+"to": "Sam & Dave",
+"kind": "Wrote",
+"detail": "Co-wrote Soul Man and Hold On, I'm Comin'"
+},
+{
+"id": "L02",
+"from": "Dionne Warwick",
+"to": "Isaac Hayes",
+"kind": "Cover",
+"detail": "Hayes turned her Walk On By into a 12-minute version"
+},
+{
+"id": "L03",
+"from": "Dionne Warwick",
+"to": "Aretha Franklin",
+"kind": "Cover",
+"detail": "Aretha covered I Say a Little Prayer"
+},
+{
+"id": "L04",
+"from": "Dionne Warwick",
+"to": "Dusty Springfield",
+"kind": "Shared writers",
+"detail": "Both sang Bacharach & David songs"
+},
+{
+"id": "L05",
+"from": "Otis Redding",
+"to": "Aretha Franklin",
+"kind": "Wrote",
+"detail": "Wrote Respect"
+},
+{
+"id": "L06",
+"from": "Otis Redding",
+"to": "Arthur Conley",
+"kind": "Produced",
+"detail": "Mentor; co-wrote and produced Sweet Soul Music"
+},
+{
+"id": "L07",
+"from": "Arthur Conley",
+"to": "Sam & Dave",
+"kind": "Name-check",
+"detail": "Sweet Soul Music names them"
+},
+{
+"id": "L08",
+"from": "Arthur Conley",
+"to": "James Brown",
+"kind": "Name-check",
+"detail": "Sweet Soul Music names him"
+},
+{
+"id": "L09",
+"from": "Arthur Conley",
+"to": "Wilson Pickett",
+"kind": "Name-check",
+"detail": "Sweet Soul Music names him"
+},
+{
+"id": "L10",
+"from": "Booker T. & the M.G.'s",
+"to": "Otis Redding",
+"kind": "Band",
+"detail": "Stax house band; Steve Cropper co-wrote Dock of the Bay"
+},
+{
+"id": "L11",
+"from": "Booker T. & the M.G.'s",
+"to": "Wilson Pickett",
+"kind": "Wrote",
+"detail": "Steve Cropper co-wrote In the Midnight Hour"
+},
+{
+"id": "L12",
+"from": "Booker T. & the M.G.'s",
+"to": "Eddie Floyd",
+"kind": "Wrote",
+"detail": "Steve Cropper co-wrote Knock on Wood"
+},
+{
+"id": "L13",
+"from": "Booker T. & the M.G.'s",
+"to": "Sam & Dave",
+"kind": "Band",
+"detail": "House band on their Stax records"
+},
+{
+"id": "L14",
+"from": "Smokey Robinson & the Miracles",
+"to": "The Temptations",
+"kind": "Wrote",
+"detail": "Smokey wrote My Girl"
+},
+{
+"id": "L15",
+"from": "Smokey Robinson & the Miracles",
+"to": "Smokey Robinson",
+"kind": "Band",
+"detail": "Smokey's group before he went solo"
+},
+{
+"id": "L16",
+"from": "The Temptations",
+"to": "Eddie Kendricks",
+"kind": "Band",
+"detail": "Their falsetto lead before he went solo"
+},
+{
+"id": "L17",
+"from": "Stevie Wonder",
+"to": "Rufus & Chaka Khan",
+"kind": "Wrote",
+"detail": "Wrote Tell Me Something Good"
+},
+{
+"id": "L18",
+"from": "McFadden & Whitehead",
+"to": "The O'Jays",
+"kind": "Wrote",
+"detail": "Co-wrote Back Stabbers"
+},
+{
+"id": "L19",
+"from": "McFadden & Whitehead",
+"to": "Harold Melvin & the Blue Notes",
+"kind": "Wrote",
+"detail": "Co-wrote Wake Up Everybody"
+},
+{
+"id": "L20",
+"from": "Harold Melvin & the Blue Notes",
+"to": "Teddy Pendergrass",
+"kind": "Band",
+"detail": "Their lead singer before he went solo"
+},
+{
+"id": "L21",
+"from": "Harold Melvin & the Blue Notes",
+"to": "Billy Paul",
+"kind": "Same label",
+"detail": "Philadelphia International, Gamble & Huff"
+},
+{
+"id": "L22",
+"from": "The O'Jays",
+"to": "Lou Rawls",
+"kind": "Same label",
+"detail": "Philadelphia International, Gamble & Huff"
+},
+{
+"id": "L23",
+"from": "Gladys Knight & the Pips",
+"to": "Marvin Gaye",
+"kind": "Shared song",
+"detail": "Both cut I Heard It Through the Grapevine for Norman Whitfield"
+},
+{
+"id": "L24",
+"from": "The Temptations",
+"to": "The Undisputed Truth",
+"kind": "Same producer",
+"detail": "Norman Whitfield; both cut Smiling Faces Sometimes"
+},
+{
+"id": "L25",
+"from": "The Temptations",
+"to": "Edwin Starr",
+"kind": "Shared song",
+"detail": "War was a Temptations album track first"
+},
+{
+"id": "L26",
+"from": "The Temptations",
+"to": "Rose Royce",
+"kind": "Same producer",
+"detail": "Norman Whitfield"
+},
+{
+"id": "L27",
+"from": "The Meters",
+"to": "Patti LaBelle",
+"kind": "Band",
+"detail": "The Meters backed LaBelle's Lady Marmalade (Allen Toussaint)"
+},
+{
+"id": "L28",
+"from": "The Meters",
+"to": "Irma Thomas",
+"kind": "Same producer",
+"detail": "Both worked with Allen Toussaint"
+},
+{
+"id": "L29",
+"from": "Jean Knight",
+"to": "King Floyd",
+"kind": "Same producer",
+"detail": "Arranger Wardell Quezergue, Malaco sessions, 1970"
+},
+{
+"id": "L30",
+"from": "Curtis Mayfield",
+"to": "The Impressions",
+"kind": "Band",
+"detail": "Leader and songwriter"
+},
+{
+"id": "L31",
+"from": "Curtis Mayfield",
+"to": "Baby Huey",
+"kind": "Produced",
+"detail": "Produced his album on Curtom"
+},
+{
+"id": "L32",
+"from": "Al Wilson",
+"to": "The 5th Dimension",
+"kind": "Same label",
+"detail": "Johnny Rivers's Soul City label"
+},
+{
+"id": "L33",
+"from": "Shuggie Otis",
+"to": "The Brothers Johnson",
+"kind": "Wrote",
+"detail": "Wrote Strawberry Letter 23"
+},
+{
+"id": "L34",
+"from": "Shuggie Otis",
+"to": "Esther Phillips",
+"kind": "Family",
+"detail": "Shuggie's father Johnny Otis discovered her"
+},
+{
+"id": "L35",
+"from": "Gil Scott-Heron",
+"to": "Esther Phillips",
+"kind": "Wrote",
+"detail": "Wrote Home Is Where the Hatred Is"
+},
+{
+"id": "L36",
+"from": "Al Green",
+"to": "Syl Johnson",
+"kind": "Wrote",
+"detail": "Wrote Take Me to the River"
+},
+{
+"id": "L37",
+"from": "Al Green",
+"to": "Ann Peebles",
+"kind": "Same producer",
+"detail": "Willie Mitchell, Hi Records"
+},
+{
+"id": "L38",
+"from": "Ann Peebles",
+"to": "Syl Johnson",
+"kind": "Same producer",
+"detail": "Willie Mitchell, Hi Records"
+},
+{
+"id": "L39",
+"from": "Al Green",
+"to": "O.V. Wright",
+"kind": "Same producer",
+"detail": "Willie Mitchell, Hi Records"
+},
+{
+"id": "L40",
+"from": "Dyke & the Blazers",
+"to": "Wilson Pickett",
+"kind": "Cover",
+"detail": "Pickett had a hit with Funky Broadway"
+},
+{
+"id": "L41",
+"from": "Sam Cooke",
+"to": "Bobby Womack",
+"kind": "Mentor",
+"detail": "Signed Womack's Valentinos to his SAR label"
+},
+{
+"id": "L42",
+"from": "Sam Cooke",
+"to": "Lou Rawls",
+"kind": "Band",
+"detail": "Rawls sings the second voice on Bring It On Home to Me"
+},
+{
+"id": "L43",
+"from": "Sam Cooke",
+"to": "Billy Preston",
+"kind": "Same label",
+"detail": "Preston made a teenage record for SAR"
+},
+{
+"id": "L44",
+"from": "Sam Cooke",
+"to": "Al Green",
+"kind": "Influence",
+"detail": "Al Green modelled his voice on Cooke"
+},
+{
+"id": "L45",
+"from": "Bobby Womack",
+"to": "Wilson Pickett",
+"kind": "Wrote",
+"detail": "Wrote I'm a Midnight Mover"
+},
+{
+"id": "L46",
+"from": "Ray Charles",
+"to": "Billy Preston",
+"kind": "Band",
+"detail": "Preston played in Ray's band"
+},
+{
+"id": "L47",
+"from": "Billy Preston",
+"to": "Sly & the Family Stone",
+"kind": "Circle",
+"detail": "Part of Sly's circle in the early 70s"
+},
+{
+"id": "L48",
+"from": "Ray Charles",
+"to": "James Brown",
+"kind": "Influence",
+"detail": "Brown's big early model"
+},
+{
+"id": "L49",
+"from": "James Brown",
+"to": "The J.B.'s",
+"kind": "Band",
+"detail": "His band"
+},
+{
+"id": "L50",
+"from": "James Brown",
+"to": "Fred Wesley",
+"kind": "Band",
+"detail": "His trombonist and bandleader"
+},
+{
+"id": "L51",
+"from": "Fred Wesley",
+"to": "Parliament",
+"kind": "Band",
+"detail": "Played in Parliament's horn section"
+},
+{
+"id": "L52",
+"from": "James Brown",
+"to": "Lee Fields",
+"kind": "Influence",
+"detail": "Fields started out as 'Little JB'"
+},
+{
+"id": "L53",
+"from": "James Brown",
+"to": "Charles Bradley",
+"kind": "Influence",
+"detail": "Bradley performed as James Brown tribute act Black Velvet"
+},
+{
+"id": "L54",
+"from": "Sharon Jones & the Dap-Kings",
+"to": "Saun & Starr",
+"kind": "Band",
+"detail": "Her backing singers"
+},
+{
+"id": "L55",
+"from": "Sharon Jones & the Dap-Kings",
+"to": "Charles Bradley",
+"kind": "Same label",
+"detail": "Daptone Records"
+},
+{
+"id": "L56",
+"from": "Sharon Jones & the Dap-Kings",
+"to": "The Budos Band",
+"kind": "Same label",
+"detail": "Daptone Records"
+},
+{
+"id": "L57",
+"from": "Lee Fields",
+"to": "Lee Fields & the Expressions",
+"kind": "Band",
+"detail": "His later band"
+},
+{
+"id": "L58",
+"from": "Bobby \"Blue\" Bland",
+"to": "O.V. Wright",
+"kind": "Same label",
+"detail": "Duke Records, Houston"
+},
+{
+"id": "L59",
+"from": "Betty Wright",
+"to": "Latimore",
+"kind": "Same label",
+"detail": "TK Records, Miami"
+},
+{
+"id": "L60",
+"from": "The Whispers",
+"to": "Shalamar",
+"kind": "Same label",
+"detail": "SOLAR Records, Los Angeles"
+},
+{
+"id": "L61",
+"from": "Etta James",
+"to": "Fontella Bass",
+"kind": "Same label",
+"detail": "Chess Records, Chicago"
+},
+{
+"id": "L62",
+"from": "Jackie Wilson",
+"to": "The Chi-Lites",
+"kind": "Same label",
+"detail": "Brunswick Records"
+},
+{
+"id": "L63",
+"from": "Otis Redding",
+"to": "Sam & Dave",
+"kind": "Same label",
+"detail": "Stax"
+},
+{
+"id": "L64",
+"from": "Aretha Franklin",
+"to": "Wilson Pickett",
+"kind": "Same label",
+"detail": "Atlantic; both recorded at FAME, Muscle Shoals"
+},
+{
+"id": "L65",
+"from": "Dusty Springfield",
+"to": "Aretha Franklin",
+"kind": "Same label",
+"detail": "Atlantic, producer Jerry Wexler"
+}
+]
+}
