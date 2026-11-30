@@ -23,6 +23,23 @@
       <div class="card"><div class="kpi-label">Still active</div><div class="kpi-value" data-count="active">—</div></div>
       <div class="card"><div class="kpi-label">Artists in your crates</div><div class="kpi-value" data-count="owned">—</div></div>
     </section>
+
+    <section class="controls" aria-label="Filters">
+      <input id="search" type="search" placeholder="Search an artist or song" aria-label="Search artists and songs">
+      <select id="scene" aria-label="Scene"><option value="">All scenes</option></select>
+      <button id="clear" type="button">Clear filters</button>
+    </section>
+
+    <section class="card">
+      <h2>Artists and key songs</h2>
+      <p class="sub">The first song is the one to start with.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Artists and key songs">
+        <table>
+          <thead><tr><th scope="col">Artist</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Scenes</th><th scope="col">Key songs</th><th scope="col">In crate</th></tr></thead>
+          <tbody id="artist-rows"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 </body>
 </html>

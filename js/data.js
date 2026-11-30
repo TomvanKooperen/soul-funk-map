@@ -25,3 +25,34 @@ export function headlineCounts({ artists, links, collection }) {
     owned: new Set(collection.map((r) => r.artist)).size,
   };
 }
+
+// How many artists sit in each scene, biggest first.
+export function sceneCounts(artists) {
+  const counts = new Map();
+  artists.flatMap(scenesOf).forEach((s) => counts.set(s, (counts.get(s) ?? 0) + 1));
+  return [...counts].map(([scene, count]) => ({ scene, artists: count }))
+    .sort((a, b) => b.artists - a.artists || a.scene.localeCompare(b.scene));
+}
+
+// Your records per artist, as a Map from artist name to counts.
+export function ownedPerArtist(collection) {
+  const owned = new Map();
+  collection.forEach((r) => {
+    const o = owned.get(r.artist) ?? { artist: r.artist, records: 0, lps: 0, singles: 0, reissues: 0 };
+    o.records += 1;
+    if (r.kind.includes('LP')) o.lps += 1; else o.singles += 1;
+    if (r.reissue === 'yes') o.reissues += 1;
+    owned.set(r.artist, o);
+  });
+  return owned;
+}
+
+// The artists that fit the filters, earliest start year first.
+export function filterArtists(artists, { scene, query }) {
+  // Phone keyboards type curly apostrophes; the data uses straight ones.
+  const q = query.toLowerCase().replace(/[‘’]/g, "'");
+  return artists
+    .filter((a) => !scene || scenesOf(a).includes(scene))
+    .filter((a) => a.artist.toLowerCase().includes(q) || a.songs.toLowerCase().includes(q))
+    .sort((a, b) => a.from - b.from || a.artist.localeCompare(b.artist));
+}

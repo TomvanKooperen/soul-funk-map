@@ -34,3 +34,20 @@ h1 { font: 400 32px/1.2 var(--serif); margin: 0; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
 .kpi-label { font-size: 13px; color: var(--muted); }
 .kpi-value { font: 400 40px/1.1 var(--serif); margin-top: 4px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.controls input, .controls select, .controls button { height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; }
+.controls input { flex: 1 1 200px; min-width: 0; }
+.controls button { cursor: pointer; }
+
+h2 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+.sub { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+
+.table-wrap { overflow: auto; max-height: 520px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+thead th { position: sticky; top: 0; background: var(--panel); color: var(--muted); font-weight: 500; white-space: nowrap; }
+tbody th { font-weight: 600; }
+tbody tr:hover { background: var(--bg); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.empty { color: var(--muted); padding: 16px 8px; }
