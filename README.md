@@ -29,3 +29,13 @@ Edit the lists in `scripts/build_artists_and_links.py`, then run:
 ```
 python scripts/build_artists_and_links.py
 ```
+
+## Viewing the site on my computer
+
+Run this in the project folder, then open http://localhost:8000 in a browser:
+
+```
+python -m http.server 8000
+```
+
+Press Ctrl+C to stop it. Opening `index.html` by double-clicking doesn't work, because browsers block it from loading the JSON files.
