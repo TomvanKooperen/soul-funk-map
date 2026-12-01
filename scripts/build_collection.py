@@ -26,7 +26,7 @@ alias={
  'The J.B.\'s':['jbs','j b s','fred wesley and jbs','fred wesley and j b s'],
  'Charles Wright & the Watts 103rd Street Rhythm Band':['charles wright and watts 103rd street rhythm band','watts 103rd street rhythm band','charles wright'],
  'Jr. Walker & the All Stars':['jr walker and all stars','junior walker and all stars','jr walker'],
- 'Rufus & Chaka Khan':['rufus and chaka khan','rufus','chaka khan','rufus featuring chaka khan'],
+ 'Rufus & Chaka Khan':['rufus and chaka khan','rufus','rufus featuring chaka khan'],  # not Chaka Khan solo
  'Evelyn "Champagne" King':['evelyn champagne king','evelyn king'],
  'Sharon Jones & the Dap-Kings':['sharon jones and dap kings'],
  'Martha & the Vandellas':['martha and vandellas','martha reeves and vandellas'],
@@ -57,9 +57,13 @@ def find(artist):
         if k in keys and keys[k] not in out: out.append(keys[k])
     return out
 rows=[]
+seen=set()
 for i,r in df.iterrows():
     m=find(r['Artist'])
     for a in m:
+        # The same release listed twice in Discogs counts once.
+        if (a,r['release_id']) in seen: continue
+        seen.add((a,r['release_id']))
         rows.append(dict(artist=a,disc_artist=r['Artist'],title=r['Title'],label=r['Label'],format=r['Format'],released=r['Released'],folder=r['CollectionFolder'],added=r['Date Added'][:10],release_id=r['release_id'],catno=r['Catalog#'],media=r['Collection Media Condition'],sleeve=r['Collection Sleeve Condition'],notes=r['Collection Notes'],rating=r['Rating']))
 m=pd.DataFrame(rows)
 print(len(m), m.artist.nunique())

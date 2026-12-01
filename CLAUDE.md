@@ -32,4 +32,4 @@ headline counts, scene filter and search, artists-per-scene chart, connections t
 - Next: step 5, crate panel. Picking an artist should then also open their crate.
 - Then: step 6 phone layout, keyboard access, README; step 7 GitHub Pages.
 - Agreed: public repo is fine. Legend says "Not marked as a reissue" / "Marked as a reissue". Records without a year get a "Year unknown" line in the crate shelf. Work out the year axis from the data.
-- Still to check: broken character in Chic's Risqué (R021); Chaka Khan solo records filed under Rufus & Chaka Khan; whether the Harold Melvin (R056, R057) and Tom Browne (R008, R009) pairs are second copies.
+- Decided: Chaka Khan's solo records don't count for Rufus & Chaka Khan, and a release listed twice in Discogs counts once (both in `scripts/build_collection.py`).
