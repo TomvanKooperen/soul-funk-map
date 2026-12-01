@@ -6,6 +6,7 @@
   <title>Soul &amp; funk map</title>
   <meta name="description" content="Soul and funk artists, their scenes and connections, and the records I own by them.">
   <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/vendor/d3.min.js"></script>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -29,6 +30,24 @@
       <select id="scene" aria-label="Scene"><option value="">All scenes</option></select>
       <button id="clear" type="button">Clear filters</button>
     </section>
+
+    <div class="two">
+      <section class="card">
+        <h2>Artists per scene</h2>
+        <p class="sub">Labels, studios, producers and circles. An artist can sit in more than one. Click a bar to filter.</p>
+        <div class="chart" id="scene-chart"></div>
+      </section>
+      <section class="card">
+        <h2>Connections <span id="pick-label" aria-live="polite"></span></h2>
+        <p class="sub">Who wrote, produced or played for whom. Click an artist here or in the artist table to see only their links; click again for all.</p>
+        <div class="table-wrap links" tabindex="0" role="region" aria-label="Connections">
+          <table>
+            <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">How</th><th scope="col">Detail</th></tr></thead>
+            <tbody id="link-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
 
     <section class="card">
       <h2>Artists and key songs</h2>

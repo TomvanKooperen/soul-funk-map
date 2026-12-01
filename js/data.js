@@ -56,3 +56,10 @@ export function filterArtists(artists, { scene, query }) {
     .filter((a) => a.artist.toLowerCase().includes(q) || a.songs.toLowerCase().includes(q))
     .sort((a, b) => a.from - b.from || a.artist.localeCompare(b.artist));
 }
+
+// The links to show: only the picked artist's, or else those touching an artist that fits the filters.
+export function filterLinks(links, artists, state) {
+  if (state.pick) return links.filter((l) => l.from === state.pick || l.to === state.pick);
+  const shown = new Set(filterArtists(artists, state).map((a) => a.artist));
+  return links.filter((l) => shown.has(l.from) || shown.has(l.to));
+}
