@@ -1,6 +1,7 @@
 // Draws the "Your crate" panel: an overview, or the records of the picked artist.
 import { make, drawDisc } from './views.js';
 import { recordsBy, ownsSong, connectedArtists } from './data.js';
+import { drawAlbums } from './albums.js';
 
 const isLP = (record) => record.kind.includes('LP');
 const labelColor = (record) => (record.reissue === 'yes' ? 'var(--reissue)' : 'var(--not-reissue)');
@@ -177,6 +178,10 @@ function drawArtist(el, data, owned, { pick, spot }, onPick, onSpot) {
     el.append(...chipRow('Connected artists, and what you own by them',
       others.map((n) => artistChip(n, owned.get(n)?.records ?? 'dig next', !owned.has(n), onPick))));
   }
+
+  const albums = make('div', 'albums');
+  el.append(make('h4', 'small', 'Studio albums'), albums);
+  drawAlbums(albums, artist, records);
 }
 
 export function drawCrate(el, data, owned, state, onPick, onSpot) {

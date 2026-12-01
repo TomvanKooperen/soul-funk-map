@@ -89,6 +89,19 @@ function plain(text) {
     .replace(/\(.*?\)/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
+// The words of an album title in alphabetical order, so "Complete & Unbelievable: The Otis Redding
+// Dictionary of Soul" equals "The Otis Redding Dictionary Of Soul - Complete & Unbelievable".
+function albumWords(title) {
+  return plain(title.replaceAll('&', ' and ').replace(/\[.*?\]/g, ''))
+    .split(' ').filter((word) => !['the', 'a', 'and'].includes(word)).sort().join(' ');
+}
+
+// Is one of these records an LP with this album title? Singles with the same name don't count.
+export function ownsAlbum(records, title) {
+  const words = albumWords(title);
+  return words !== '' && records.some((r) => r.kind.includes('LP') && albumWords(r.title) === words);
+}
+
 // Does the title of one of these records contain the song, or the other way round ("Shaft")?
 export function ownsSong(records, song) {
   const words = ` ${plain(song)} `;
