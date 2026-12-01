@@ -242,7 +242,9 @@ git push
 - **Years are simplified.** Only an artist's main run is shown, without reunions.
 - **"Still active" is tied to 2026** in `build_artists_and_links.py`, and needs updating each year.
 - **43 artists have no links.** This means none were recorded, not that none exist.
-- **Albums depend on MusicBrainz**, which is often busy and can have mistakes. Owned marks miss albums under another title.
+- **Albums depend on MusicBrainz**, which is often busy and can have mistakes. Owned marks miss albums under another title (my LP *Sam Cooke* isn't linked to *Songs by Sam Cooke*), and could mark a compilation that shares an album's title.
+- **MusicBrainz classification can be odd.** For example, *16 Original Hits* is listed as a Booker T. & the M.G.'s studio album.
+- **Facts to check:** MusicBrainz lists Clarence Carter as died on 14 May 2026, Latimore as died on 22 August 2026, and War as ended in 1994. Here all three are "still active". Nothing has been changed; check another source first.
 - **Song ticks miss album tracks** when the album has a different title.
 - **Reissue marks depend on Discogs.** A later compilation may not be marked.
 - **Not tested** on a real phone, with a screen reader or with an automated accessibility checker. The message for a failed data load hasn't been seen in action.
@@ -267,4 +269,4 @@ Choosing an artist sends that artist's name to MusicBrainz and loads pictures fr
 | – | More features | Next |
 | 7 | Publish with GitHub Pages | Later, when I ask for it |
 
-**Feature ideas, not decided yet:** a drawn connection map, a "dig next" list, crate statistics, sortable tables, an owned / not owned filter, and shareable links. Cover images and track lists would need data from Discogs.
+**Feature ideas, not decided yet:** a drawn connection map, a "dig next" list, crate statistics, sortable tables, an owned / not owned filter, and shareable links. For the albums: a small file of checked MusicBrainz artist IDs, so the search can be skipped (faster and more reliable), and a line about MusicBrainz in "About this data". Cover images and track lists would need data from Discogs.
