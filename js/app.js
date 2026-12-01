@@ -1,6 +1,6 @@
 // Starts the page: load the data, draw it, and redraw when the visitor chooses something.
-import { loadData, headlineCounts, sceneCounts, ownedPerArtist, filterArtists, filterLinks } from './data.js';
-import { fillSceneMenu, drawSceneChart, drawLinks, drawArtistTable } from './views.js';
+import { loadData, headlineCounts, sceneCounts, ownedPerArtist, yearRange, filterArtists, filterLinks } from './data.js';
+import { fillSceneMenu, drawSceneChart, drawTimeline, drawLinks, drawArtistTable } from './views.js';
 
 const byId = (id) => document.getElementById(id);
 
@@ -23,16 +23,20 @@ function showMessage(text) {
 function start(data) {
   const owned = ownedPerArtist(data.collection);
   const scenes = sceneCounts(data.artists);
+  const years = yearRange(data.artists);
 
   function redraw() {
     // Redrawing replaces the buttons, so remember which one the keyboard was on.
     const focusKey = document.activeElement?.dataset?.key;
 
+    const artists = filterArtists(data.artists, state);
+
     byId('scene').value = state.scene;
     byId('pick-label').textContent = state.pick ? `· ${state.pick}` : '';
     drawSceneChart(byId('scene-chart'), scenes, state.scene, setScene);
     drawLinks(byId('link-rows'), filterLinks(data.links, data.artists, state), state.pick, setPick);
-    drawArtistTable(byId('artist-rows'), filterArtists(data.artists, state), owned, state.pick, setPick);
+    drawTimeline(byId('timeline'), artists, years, owned, state.pick, setPick);
+    drawArtistTable(byId('artist-rows'), artists, owned, state.pick, setPick);
 
     if (focusKey) document.querySelector(`[data-key="${CSS.escape(focusKey)}"]`)?.focus({ preventScroll: true });
   }
@@ -57,14 +61,17 @@ function start(data) {
   state.query = byId('search').value.trim();
   redraw();
 
-  // Draw again when the chart gets wider or narrower (window resized, phone turned).
-  // Starts at 0 so it also draws once after loading, when the page's scrollbar has appeared.
-  let chartWidth = 0;
-  new ResizeObserver(() => {
-    if (byId('scene-chart').clientWidth === chartWidth) return;
-    chartWidth = byId('scene-chart').clientWidth;
+  // Draw again when a chart gets wider or narrower (window resized, phone turned).
+  // Starts empty so it also draws once after loading, when the page's scrollbar has appeared.
+  const charts = [byId('scene-chart'), byId('timeline')];
+  let drawnWidths = '';
+  const observer = new ResizeObserver(() => {
+    const widths = charts.map((el) => el.clientWidth).join();
+    if (widths === drawnWidths) return;
+    drawnWidths = widths;
     redraw();
-  }).observe(byId('scene-chart'));
+  });
+  charts.forEach((el) => observer.observe(el));
 }
 
 let data;

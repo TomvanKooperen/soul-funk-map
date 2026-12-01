@@ -25,6 +25,27 @@ function artistButton(name, key, pick) {
   return button;
 }
 
+// Lets Enter and Space do the same as a click on a chart element.
+function onActivate(selection, action) {
+  selection
+    .on('click', (event, d) => action(d))
+    .on('keydown.activate', (event, d) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      action(d);
+    });
+}
+
+// A vinyl record, drawn into an SVG.
+function drawDisc(parent, cx, cy, radius, labelColor) {
+  const disc = parent.append('g').attr('class', 'disc').attr('transform', `translate(${cx},${cy})`);
+  disc.append('circle').attr('class', 'vinyl').attr('r', radius);
+  disc.append('circle').attr('r', radius * 0.45).style('fill', labelColor);
+  disc.append('circle').attr('class', 'hole').attr('r', Math.max(1, radius * 0.1));
+}
+
+const recordsText = (n) => `${n} ${n === 1 ? 'record' : 'records'} in your crate`;
+
 export function fillSceneMenu(select, scenes) {
   select.replaceChildren(new Option('All scenes', ''), ...scenes.map((s) => new Option(s.scene, s.scene)));
 }
@@ -45,12 +66,7 @@ export function drawSceneChart(el, scenes, selected, onSelect) {
     .attr('data-key', (d) => `scene:${d.scene}`)
     .attr('aria-pressed', (d) => String(d.scene === selected))
     .attr('aria-label', (d) => `${d.scene}, ${d.artists} ${d.artists === 1 ? 'artist' : 'artists'}`)
-    .on('click', (event, d) => onSelect(d.scene))
-    .on('keydown', (event, d) => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      onSelect(d.scene);
-    });
+    .call(onActivate, (d) => onSelect(d.scene));
 
   // An invisible full-width box, so the whole row can be clicked.
   bars.append('rect').attr('class', 'hit').attr('width', width).attr('height', rowHeight).attr('rx', 4);
@@ -67,6 +83,101 @@ export function drawSceneChart(el, scenes, selected, onSelect) {
     .attr('class', (d) => (!selected || d.scene === selected ? 'fill' : 'fill dim'))
     .attr('d', (d) => `M${left},4h${x(d.artists) - 4}a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H${left}Z`);
   bars.append('text').attr('x', (d) => left + x(d.artists) + 5).attr('y', 14).text((d) => d.artists);
+}
+
+export function drawTimeline(el, artists, [firstYear, lastYear], owned, pick, onPick) {
+  el.replaceChildren();
+  if (!artists.length) {
+    el.append(make('p', 'empty', 'No artists match these filters.'));
+    return;
+  }
+  const width = Math.max(280, el.clientWidth);
+  const rowHeight = 18;
+  const top = 24;
+  const bottom = top + artists.length * rowHeight;
+  const axisBelow = artists.length > 20; // repeat the years under a long timeline
+  const height = bottom + (axisBelow ? 24 : 4);
+  const svg = d3.select(el).append('svg')
+    .attr('viewBox', `0 0 ${width} ${height}`).attr('height', height)
+    .attr('role', 'group').attr('aria-label', "Timeline of each artist's active years. Use the up and down arrow keys to move between artists.");
+
+  const left = Math.min(220, width * 0.36);
+  // A bar runs to the end of its last year, so the axis does too.
+  const x = d3.scaleLinear([firstYear, lastYear + 1], [left, width - 40]);
+
+  const decades = d3.range(Math.ceil(firstYear / 10) * 10, lastYear + 1, 10);
+  svg.append('g').selectAll('line').data(decades).join('line').attr('class', 'grid')
+    .attr('x1', x).attr('x2', x).attr('y1', top - 4).attr('y2', bottom);
+  (axisBelow ? [14, bottom + 18] : [14]).forEach((y) => {
+    svg.append('g').selectAll('text').data(decades.filter((d) => width > 560 || d % 20 === 0)).join('text')
+      .attr('x', x).attr('y', y).attr('text-anchor', 'middle').text((d) => d);
+  });
+
+  // Tab stops once in the timeline: at the picked artist, or else the first one.
+  const tabStop = artists.some((a) => a.artist === pick) ? pick : artists[0].artist;
+  const rows = svg.append('g').selectAll('g').data(artists).join('g')
+    .attr('class', (d) => (pick && d.artist !== pick ? 'bar faded' : 'bar'))
+    .attr('transform', (d, i) => `translate(0,${top + i * rowHeight})`)
+    .attr('role', 'button').attr('tabindex', (d) => (d.artist === tabStop ? 0 : -1))
+    .attr('data-key', (d) => `timeline:${d.artist}`)
+    .attr('aria-pressed', (d) => String(d.artist === pick))
+    .attr('aria-label', (d) => `${d.artist}, ${d.from} to ${d.to}, ${d.scenes.replaceAll('; ', ', ')}, ${recordsText(owned.get(d.artist)?.records ?? 0)}`)
+    .call(onActivate, (d) => onPick(d.artist))
+    .on('keydown.move', (event) => {
+      const next = { ArrowDown: 'nextElementSibling', ArrowUp: 'previousElementSibling' }[event.key];
+      if (!next) return;
+      event.preventDefault();
+      event.currentTarget[next]?.focus();
+    });
+
+  rows.append('rect').attr('class', 'hit').attr('width', width).attr('height', rowHeight).attr('rx', 4);
+  rows.append('text').attr('class', 'label').attr('x', left - 8).attr('y', 13).attr('text-anchor', 'end')
+    .classed('on', (d) => d.artist === pick)
+    .text((d) => d.artist)
+    .each(function shorten(d) {
+      // Too long for its space? Cut letters until it fits. The pop-up shows the full name.
+      let name = d.artist;
+      while (this.getComputedTextLength() > left - 12) {
+        name = name.slice(0, -1);
+        this.textContent = `${name.trimEnd()}…`;
+      }
+    });
+  rows.append('rect').attr('class', (d) => (d.active === 'yes' ? 'fill' : 'fill ended'))
+    .attr('x', (d) => x(d.from)).attr('y', 4).attr('height', 10).attr('rx', 2)
+    .attr('width', (d) => x(d.end_year + 1) - x(d.from));
+  rows.filter((d) => owned.has(d.artist)).each(function addDisc(d) {
+    const end = x(d.end_year + 1) + 10;
+    drawDisc(d3.select(this), end, 9, 6, 'var(--accent)');
+    d3.select(this).append('text').attr('x', end + 9).attr('y', 13).text(owned.get(d.artist).records);
+  });
+
+  const tip = make('div', 'tip');
+  tip.hidden = true;
+  el.append(tip);
+  function showTip(d, left0, top0) {
+    const n = owned.get(d.artist)?.records;
+    tip.replaceChildren(
+      make('strong', null, d.artist),
+      make('div', null, `${d.from}–${d.to}`),
+      make('div', null, d.scenes.replaceAll('; ', ' · ')),
+      make('div', null, n ? recordsText(n) : 'Not in your crate yet'),
+    );
+    tip.hidden = false;
+    tip.style.left = `${Math.max(0, Math.min(left0, el.clientWidth - tip.offsetWidth))}px`;
+    tip.style.top = `${top0}px`;
+  }
+  const hideTip = () => { tip.hidden = true; };
+  rows
+    .on('pointermove', (event, d) => {
+      const [px, py] = d3.pointer(event, el);
+      showTip(d, px + 12, py + 16);
+    })
+    .on('pointerleave', hideTip)
+    .on('focus', (event, d) => {
+      if (!event.currentTarget.matches(':focus-visible')) return;
+      showTip(d, x(d.from), top + (artists.indexOf(d) + 1) * rowHeight + 4);
+    })
+    .on('blur', hideTip);
 }
 
 export function drawLinks(body, links, pick, onPick) {

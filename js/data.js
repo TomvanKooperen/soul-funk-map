@@ -26,6 +26,11 @@ export function headlineCounts({ artists, links, collection }) {
   };
 }
 
+// The first and last year the timeline has to show.
+export function yearRange(artists) {
+  return [Math.min(...artists.map((a) => a.from)), Math.max(...artists.map((a) => a.end_year))];
+}
+
 // How many artists sit in each scene, biggest first.
 export function sceneCounts(artists) {
   const counts = new Map();

@@ -28,8 +28,8 @@ headline counts, scene filter and search, artists-per-scene chart, connections t
 
 ## Where we left off (1 December 2026)
 
-- Done: step 1 (page skeleton and headline counts), step 2 (search, scene filter, artist table) and step 3 (artists-per-scene chart, connections table, clicking an artist, D3 7.9.0 in `js/vendor/`). Plain HTML, CSS and JavaScript, no build step: `index.html`, `css/style.css`, `js/data.js` (load and count), `js/views.js` (draw), `js/app.js` (connect).
-- Next: step 4, timeline (with tooltips and record counts).
-- Then: step 5 crate panel; step 6 phone layout, keyboard access, resizing, README; step 7 GitHub Pages.
+- Done: step 1 (page skeleton and headline counts), step 2 (search, scene filter, artist table), step 3 (artists-per-scene chart, connections table, clicking an artist, D3 7.9.0 in `js/vendor/`) and step 4 (timeline). Charts already redraw when the window is resized. Plain HTML, CSS and JavaScript, no build step: `index.html`, `css/style.css`, `js/data.js` (load and count), `js/views.js` (draw), `js/app.js` (connect).
+- Next: step 5, crate panel. Picking an artist should then also open their crate.
+- Then: step 6 phone layout, keyboard access, README; step 7 GitHub Pages.
 - Agreed: public repo is fine. Legend says "Not marked as a reissue" / "Marked as a reissue". Records without a year get a "Year unknown" line in the crate shelf. Work out the year axis from the data.
 - Still to check: broken character in Chic's Risqué (R021); Chaka Khan solo records filed under Rufus & Chaka Khan; whether the Harold Melvin (R056, R057) and Tom Browne (R008, R009) pairs are second copies.
