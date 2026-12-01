@@ -31,6 +31,18 @@
       <button id="clear" type="button">Clear filters</button>
     </section>
 
+    <section class="card" id="crate">
+      <div class="crate-top">
+        <div>
+          <h2>Your crate</h2>
+          <p class="sub">Click any artist on the page to pull out what you own by them.</p>
+        </div>
+        <button class="button" id="random" type="button">Pull a random record</button>
+      </div>
+      <p class="legend"><span><span class="swatch not-reissue"></span>Not marked as a reissue</span><span><span class="swatch reissue"></span>Marked as a reissue</span><span>Big disc = LP · small disc = single</span></p>
+      <div id="crate-body"></div>
+    </section>
+
     <div class="two">
       <section class="card">
         <h2>Artists per scene</h2>
@@ -39,7 +51,7 @@
       </section>
       <section class="card">
         <h2>Connections <span id="pick-label" aria-live="polite"></span></h2>
-        <p class="sub">Who wrote, produced or played for whom. Click an artist here, in the timeline or in the artist table to see only their links; click again for all.</p>
+        <p class="sub">Who wrote, produced or played for whom. Click an artist here, in the timeline or in the artist table to open their crate and see only their links.</p>
         <div class="table-wrap links" tabindex="0" role="region" aria-label="Connections">
           <table>
             <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">How</th><th scope="col">Detail</th></tr></thead>
@@ -51,7 +63,7 @@
 
     <section class="card">
       <h2>Timeline</h2>
-      <p class="sub">From first records to death, breakup or today. Main runs only; later reunions aren't shown. Click an artist to see their connections.</p>
+      <p class="sub">From first records to death, breakup or today. Main runs only; later reunions aren't shown. Click an artist to open their crate.</p>
       <p class="legend"><span><span class="swatch ended"></span>Ended</span><span><span class="swatch"></span>Still active</span><span><span class="swatch record"></span>Number of records you own</span></p>
       <div class="chart" id="timeline"></div>
     </section>

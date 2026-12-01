@@ -1,7 +1,8 @@
 // Loads the JSON files and works out everything the page needs to count.
 
 async function loadRows(name) {
-  const response = await fetch(`data/${name}.json`);
+  // no-cache: ask the server for a newer file instead of trusting a saved copy.
+  const response = await fetch(`data/${name}.json`, { cache: 'no-cache' });
   if (!response.ok) throw new Error(`data/${name}.json: ${response.status}`);
   return (await response.json()).rows;
 }
@@ -67,4 +68,32 @@ export function filterLinks(links, artists, state) {
   if (state.pick) return links.filter((l) => l.from === state.pick || l.to === state.pick);
   const shown = new Set(filterArtists(artists, state).map((a) => a.artist));
   return links.filter((l) => shown.has(l.from) || shown.has(l.to));
+}
+
+// One artist's records, oldest pressing first and unknown years last.
+export function recordsBy(collection, artist) {
+  return collection.filter((r) => r.artist === artist)
+    .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.title.localeCompare(b.title));
+}
+
+// Every artist with a direct link to this one, each named once.
+export function connectedArtists(links, artist) {
+  return [...new Set(links
+    .filter((l) => l.from === artist || l.to === artist)
+    .map((l) => (l.from === artist ? l.to : l.from)))];
+}
+
+// Plain lowercase words, without accents, punctuation or anything in brackets.
+function plain(text) {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/\(.*?\)/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+// Does the title of one of these records contain the song, or the other way round ("Shaft")?
+export function ownsSong(records, song) {
+  const words = ` ${plain(song)} `;
+  return records.some((r) => {
+    const title = ` ${plain(r.title)} `;
+    return title.includes(words) || (title.length > 5 && words.includes(title));
+  });
 }

@@ -1,7 +1,7 @@
 // Draws the parts of the page. Each function only changes the element it is given.
 // D3 (the charting library) is loaded by index.html and available as `d3`.
 
-function make(tag, className, text) {
+export function make(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
   if (text != null) el.textContent = text;
@@ -36,12 +36,18 @@ function onActivate(selection, action) {
     });
 }
 
-// A vinyl record, drawn into an SVG.
-function drawDisc(parent, cx, cy, radius, labelColor) {
+// A vinyl record, drawn into an SVG. The line on its label makes the spinning visible.
+export function drawDisc(parent, cx, cy, radius, labelColor, spin = false) {
   const disc = parent.append('g').attr('class', 'disc').attr('transform', `translate(${cx},${cy})`);
-  disc.append('circle').attr('class', 'vinyl').attr('r', radius);
-  disc.append('circle').attr('r', radius * 0.45).style('fill', labelColor);
-  disc.append('circle').attr('class', 'hole').attr('r', Math.max(1, radius * 0.1));
+  const inner = disc.append('g').attr('class', spin ? 'spin' : null);
+  inner.append('circle').attr('class', 'vinyl').attr('r', radius);
+  if (radius > 7) {
+    [0.82, 0.64].forEach((k) => inner.append('circle').attr('class', 'groove').attr('r', radius * k));
+  }
+  inner.append('circle').attr('r', radius * 0.45).style('fill', labelColor);
+  if (spin) inner.append('line').attr('class', 'mark').attr('y1', -radius * 0.2).attr('y2', -radius * 0.42);
+  inner.append('circle').attr('class', 'hole').attr('r', Math.max(1, radius * 0.1));
+  return disc;
 }
 
 const recordsText = (n) => `${n} ${n === 1 ? 'record' : 'records'} in your crate`;
