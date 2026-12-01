@@ -29,6 +29,7 @@ headline counts, scene filter and search, artists-per-scene chart, connections t
 ## Where we left off (1 December 2026)
 
 - Done: step 1 (page skeleton and headline counts), step 2 (search, scene filter, artist table), step 3 (artists-per-scene chart, connections table, clicking an artist, D3 7.9.0 in `js/vendor/`), step 4 (timeline), step 5 (crate panel) and step 6 (phone layout, touch, keyboard jump links, "About this data", README). Charts already redraw when the window is resized. Plain HTML, CSS and JavaScript, no build step: `index.html`, `css/style.css`, `js/data.js` (load and count), `js/views.js` (draw), `js/crate.js` (draw the crate), `js/app.js` (connect).
+- Feature added: studio albums from MusicBrainz in an artist's crate (`js/musicbrainz.js` looks up, `js/albums.js` draws).
 - Next: more features first. Don't turn on GitHub Pages (step 7) until I ask for it.
 - Agreed: public repo is fine. Legend says "Not marked as a reissue" / "Marked as a reissue". Records without a year get a "Year unknown" line in the crate shelf. Work out the year axis from the data.
 - Decided: Chaka Khan's solo records don't count for Rufus & Chaka Khan, and a release listed twice in Discogs counts once (both in `scripts/build_collection.py`).

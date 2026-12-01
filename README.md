@@ -13,6 +13,7 @@ A plain HTML, CSS and JavaScript page, with nothing to build. It reads the JSON 
 | `js/data.js` | Loads the data, counts and filters |
 | `js/views.js` | Draws the charts and tables |
 | `js/crate.js` | Draws the "Your crate" panel |
+| `js/albums.js`, `js/musicbrainz.js` | Show an artist's studio albums from MusicBrainz |
 | `js/app.js` | Connects the buttons and filters to the drawing |
 | `js/vendor/` | [D3](https://d3js.org) 7.9.0, the charting library, with its licence |
 

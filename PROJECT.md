@@ -70,6 +70,7 @@ Without a chosen artist, it lists my ten deepest crates and every artist I own n
 - **Key songs:** ticked (✓) when the title of one of my records matches.
 - **Record cards:** year, label, format, folder, date added, notes and a Discogs link.
 - **Connected artists:** with how many of their records I own, or "dig next".
+- **Studio albums:** from MusicBrainz, oldest first, with artwork, original year and a mark on those I own (see section 5).
 
 **Pull a random record** opens a random record's crate and makes its disc spin.
 
@@ -88,6 +89,8 @@ css/style.css         colours and layout
 js/data.js            loads the data, counts, filters
 js/views.js           draws the charts and tables
 js/crate.js           draws the "Your crate" panel
+js/albums.js          draws the studio albums
+js/musicbrainz.js     looks albums up on MusicBrainz
 js/app.js             connects everything and remembers the choices
 js/vendor/            D3 7.9.0 (charting library) and its licence
 
@@ -173,9 +176,19 @@ Don't edit the JSON files by hand: running the scripts overwrites them.
 - **LP or single:** any kind containing "LP" counts as an LP; everything else, including a 12", counts as a single.
 - **Song ticks:** compare titles only, ignoring anything in brackets. Track lists aren't known.
 
+### Studio albums (MusicBrainz)
+
+Fetched live when an artist is chosen, and kept in memory until the page is reloaded. Nothing is saved in the data files.
+
+- **Artist matching:** only an exact name or alias counts. Dates, music style and country must then support it, and lookalikes need a clear winner. Otherwise a message is shown instead of albums.
+- **Studio albums only:** official album releases without a second type such as Compilation or Live. Albums without a date are left out.
+- **Owned:** an LP of mine with the same title words, in any order. Singles don't count.
+- **Requests:** one at a time, at least 1.1 seconds apart, tried up to four times if MusicBrainz is busy.
+- **Artwork:** from the Cover Art Archive, or a plain record if there is none.
+
 ## 6. How the code works
 
-It is plain HTML, CSS and JavaScript, with no framework and no build step. D3 draws the charts from a local copy, so the page needs no outside service.
+It is plain HTML, CSS and JavaScript, with no framework and no build step. D3 draws the charts from a local copy, so only the studio albums need outside services (MusicBrainz and the Cover Art Archive).
 
 1. `index.html` loads D3 and `js/app.js`.
 2. `app.js` asks `data.js` for the three JSON files. If that fails, the page shows a message.
@@ -229,6 +242,7 @@ git push
 - **Years are simplified.** Only an artist's main run is shown, without reunions.
 - **"Still active" is tied to 2026** in `build_artists_and_links.py`, and needs updating each year.
 - **43 artists have no links.** This means none were recorded, not that none exist.
+- **Albums depend on MusicBrainz**, which is often busy and can have mistakes. Owned marks miss albums under another title.
 - **Song ticks miss album tracks** when the album has a different title.
 - **Reissue marks depend on Discogs.** A later compilation may not be marked.
 - **Not tested** on a real phone, with a screen reader or with an automated accessibility checker. The message for a failed data load hasn't been seen in action.
@@ -236,6 +250,8 @@ git push
 ## 9. Privacy
 
 The repository is public. It contains my artist list and, for the records on the map, titles, folders, dates added and notes. My full Discogs export stays on my computer: git ignores `data/raw/`, and it must never be committed.
+
+Choosing an artist sends that artist's name to MusicBrainz and loads pictures from the Cover Art Archive, hosted by the Internet Archive. My collection isn't sent.
 
 ## 10. Plan
 
@@ -247,6 +263,7 @@ The repository is public. It contains my artist list and, for the records on the
 | 4 | Timeline | Done |
 | 5 | Crate panel | Done |
 | 6 | Phone, touch and keyboard use, About section, README | Done |
+| – | Studio albums from MusicBrainz | Done |
 | – | More features | Next |
 | 7 | Publish with GitHub Pages | Later, when I ask for it |
 
