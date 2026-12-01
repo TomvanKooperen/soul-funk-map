@@ -15,6 +15,14 @@
       <h1>Soul &amp; funk map</h1>
       <p class="lede"><span data-count="artists">—</span> artists from <span data-count="first">—</span> to now, tied together by <span data-count="links">—</span> direct links and <span data-count="scenes">—</span> labels, studios and scenes. Your crates hold <span data-count="records">—</span> records by <span data-count="owned">—</span> of these artists.</p>
       <p class="message" id="message" role="status" hidden></p>
+      <nav class="jump" aria-label="Jump to">
+        <a href="#crate">Your crate</a>
+        <a href="#scenes">Scenes</a>
+        <a href="#connections">Connections</a>
+        <a href="#years">Timeline</a>
+        <a href="#artists">Artists</a>
+        <a href="#about">About this data</a>
+      </nav>
     </header>
 
     <section class="kpis" aria-label="Headline counts">
@@ -31,7 +39,7 @@
       <button id="clear" type="button">Clear filters</button>
     </section>
 
-    <section class="card" id="crate">
+    <section class="card" id="crate" tabindex="-1">
       <div class="crate-top">
         <div>
           <h2>Your crate</h2>
@@ -44,12 +52,12 @@
     </section>
 
     <div class="two">
-      <section class="card">
+      <section class="card" id="scenes" tabindex="-1">
         <h2>Artists per scene</h2>
         <p class="sub">Labels, studios, producers and circles. An artist can sit in more than one. Click a bar to filter.</p>
         <div class="chart" id="scene-chart"></div>
       </section>
-      <section class="card">
+      <section class="card" id="connections" tabindex="-1">
         <h2>Connections <span id="pick-label" aria-live="polite"></span></h2>
         <p class="sub">Who wrote, produced or played for whom. Click an artist here, in the timeline or in the artist table to open their crate and see only their links.</p>
         <div class="table-wrap links" tabindex="0" role="region" aria-label="Connections">
@@ -61,14 +69,14 @@
       </section>
     </div>
 
-    <section class="card">
+    <section class="card" id="years" tabindex="-1">
       <h2>Timeline</h2>
       <p class="sub">From first records to death, breakup or today. Main runs only; later reunions aren't shown. Click an artist to open their crate.</p>
       <p class="legend"><span><span class="swatch ended"></span>Ended</span><span><span class="swatch"></span>Still active</span><span><span class="swatch record"></span>Number of records you own</span></p>
       <div class="chart" id="timeline"></div>
     </section>
 
-    <section class="card">
+    <section class="card" id="artists" tabindex="-1">
       <h2>Artists and key songs</h2>
       <p class="sub">The first song is the one to start with.</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Artists and key songs">
@@ -77,6 +85,12 @@
           <tbody id="artist-rows"></tbody>
         </table>
       </div>
+    </section>
+
+    <section id="about" class="about" tabindex="-1">
+      <h2>About this data</h2>
+      <p>Years, scenes, songs and links were written from general music knowledge, not looked up record by record, so treat them as a draft to check. Years run from first records to death, breakup or today; groups that split and reformed show their main run.</p>
+      <p>The crate comes from my Discogs collection. Only records credited to artists on this map are included, matched by name, and a release listed twice counts once. The year is the year of that pressing, so reissues show their reissue year. "Marked as a reissue" follows the format notes on Discogs, so a later compilation may not be marked.</p>
     </section>
   </main>
 </body>

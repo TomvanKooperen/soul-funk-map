@@ -25,6 +25,9 @@ function artistButton(name, key, pick) {
   return button;
 }
 
+// Fingers need taller rows than a mouse does.
+const touch = () => matchMedia('(pointer: coarse)').matches;
+
 // Lets Enter and Space do the same as a click on a chart element.
 function onActivate(selection, action) {
   selection
@@ -58,8 +61,9 @@ export function fillSceneMenu(select, scenes) {
 
 export function drawSceneChart(el, scenes, selected, onSelect) {
   el.replaceChildren();
-  const width = Math.max(260, el.clientWidth);
-  const rowHeight = 20;
+  const width = Math.max(200, el.clientWidth);
+  const rowHeight = touch() ? 28 : 20;
+  const middle = rowHeight / 2;
   const height = scenes.length * rowHeight;
   const svg = d3.select(el).append('svg')
     .attr('viewBox', `0 0 ${width} ${height}`).attr('height', height)
@@ -76,7 +80,7 @@ export function drawSceneChart(el, scenes, selected, onSelect) {
 
   // An invisible full-width box, so the whole row can be clicked.
   bars.append('rect').attr('class', 'hit').attr('width', width).attr('height', rowHeight).attr('rx', 4);
-  const labels = bars.append('text').attr('class', 'label').attr('y', 14).attr('text-anchor', 'end').text((d) => d.scene)
+  const labels = bars.append('text').attr('class', 'label').attr('y', middle + 4).attr('text-anchor', 'end').text((d) => d.scene)
     .classed('on', (d) => d.scene === selected);
 
   const longest = d3.max(labels.nodes(), (n) => n.getComputedTextLength());
@@ -87,8 +91,8 @@ export function drawSceneChart(el, scenes, selected, onSelect) {
   // Square where the bar starts, rounded where it ends.
   bars.append('path')
     .attr('class', (d) => (!selected || d.scene === selected ? 'fill' : 'fill dim'))
-    .attr('d', (d) => `M${left},4h${x(d.artists) - 4}a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H${left}Z`);
-  bars.append('text').attr('x', (d) => left + x(d.artists) + 5).attr('y', 14).text((d) => d.artists);
+    .attr('d', (d) => `M${left},${middle - 6}h${x(d.artists) - 4}a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4H${left}Z`);
+  bars.append('text').attr('x', (d) => left + x(d.artists) + 5).attr('y', middle + 4).text((d) => d.artists);
 }
 
 export function drawTimeline(el, artists, [firstYear, lastYear], owned, pick, onPick) {
@@ -97,8 +101,9 @@ export function drawTimeline(el, artists, [firstYear, lastYear], owned, pick, on
     el.append(make('p', 'empty', 'No artists match these filters.'));
     return;
   }
-  const width = Math.max(280, el.clientWidth);
-  const rowHeight = 18;
+  const width = Math.max(200, el.clientWidth);
+  const rowHeight = touch() ? 28 : 18;
+  const middle = rowHeight / 2;
   const top = 24;
   const bottom = top + artists.length * rowHeight;
   const axisBelow = artists.length > 20; // repeat the years under a long timeline
@@ -137,7 +142,7 @@ export function drawTimeline(el, artists, [firstYear, lastYear], owned, pick, on
     });
 
   rows.append('rect').attr('class', 'hit').attr('width', width).attr('height', rowHeight).attr('rx', 4);
-  rows.append('text').attr('class', 'label').attr('x', left - 8).attr('y', 13).attr('text-anchor', 'end')
+  rows.append('text').attr('class', 'label').attr('x', left - 8).attr('y', middle + 4).attr('text-anchor', 'end')
     .classed('on', (d) => d.artist === pick)
     .text((d) => d.artist)
     .each(function shorten(d) {
@@ -149,12 +154,12 @@ export function drawTimeline(el, artists, [firstYear, lastYear], owned, pick, on
       }
     });
   rows.append('rect').attr('class', (d) => (d.active === 'yes' ? 'fill' : 'fill ended'))
-    .attr('x', (d) => x(d.from)).attr('y', 4).attr('height', 10).attr('rx', 2)
+    .attr('x', (d) => x(d.from)).attr('y', middle - 5).attr('height', 10).attr('rx', 2)
     .attr('width', (d) => x(d.end_year + 1) - x(d.from));
   rows.filter((d) => owned.has(d.artist)).each(function addDisc(d) {
     const end = x(d.end_year + 1) + 10;
-    drawDisc(d3.select(this), end, 9, 6, 'var(--accent)');
-    d3.select(this).append('text').attr('x', end + 9).attr('y', 13).text(owned.get(d.artist).records);
+    drawDisc(d3.select(this), end, middle, 6, 'var(--accent)');
+    d3.select(this).append('text').attr('x', end + 9).attr('y', middle + 4).text(owned.get(d.artist).records);
   });
 
   const tip = make('div', 'tip');

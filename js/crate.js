@@ -14,10 +14,10 @@ function artistChip(name, extra, dim, onPick) {
   return chip;
 }
 
-function chipRow(title, chips) {
+function chipRow(title, chips, heading = 'h4') {
   const row = make('div', 'chips');
   row.append(...chips);
-  return [make('h4', null, title), row];
+  return [make(heading, 'small', title), row];
 }
 
 function discIcon(record, size, spin) {
@@ -32,8 +32,8 @@ function drawOverview(el, data, owned, onPick) {
     .sort((a, b) => b.records - a.records || a.artist.localeCompare(b.artist)).slice(0, 10);
   const missing = data.artists.filter((a) => !owned.has(a.artist));
   el.append(
-    ...chipRow('Your deepest crates', deepest.map((c) => artistChip(c.artist, c.records, false, onPick))),
-    ...chipRow('Not in your crates yet', missing.map((a) => artistChip(a.artist, '', true, onPick))),
+    ...chipRow('Your deepest crates', deepest.map((c) => artistChip(c.artist, c.records, false, onPick)), 'h3'),
+    ...chipRow('Not in your crates yet', missing.map((a) => artistChip(a.artist, '', true, onPick)), 'h3'),
   );
 }
 
@@ -41,7 +41,7 @@ function drawOverview(el, data, owned, onPick) {
 function drawShelf(el, artist, records, spot, onSpot) {
   const shelf = make('div', 'shelf chart');
   el.append(shelf);
-  const width = Math.max(260, shelf.clientWidth);
+  const width = Math.max(200, shelf.clientWidth);
   const years = records.map((r) => r.year);
   const x = d3.scaleLinear(
     [Math.min(artist.from, ...years) - 1, Math.max(artist.end_year, ...years) + 2],
@@ -168,7 +168,7 @@ function drawArtist(el, data, owned, { pick, spot }, onPick, onSpot) {
   if (records.length) {
     const cards = make('div', 'records');
     cards.append(...records.map((r) => recordCard(r, spot, onSpot)));
-    el.append(make('h4', null, 'On your shelf'), cards);
+    el.append(make('h4', 'small', 'On your shelf'), cards);
   }
 
   const others = connectedArtists(data.links, pick)
