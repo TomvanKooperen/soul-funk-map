@@ -15,6 +15,7 @@ A plain HTML, CSS and JavaScript page, with nothing to build. It reads the JSON 
 | `js/crate.js` | Draws the "Your crate" panel |
 | `js/albums.js`, `js/musicbrainz.js` | Show an artist's studio albums from MusicBrainz |
 | `js/app.js` | Connects the buttons and filters to the drawing |
+| `admin/` | The admin page and its small server, for my computer only |
 | `js/vendor/` | [D3](https://d3js.org) 7.9.0, the charting library, with its licence |
 
 `reference/` holds the first version of the dashboard, which only runs on claude.ai.
@@ -42,13 +43,17 @@ python scripts/build_collection.py
 
 The first line is only needed once. A release listed twice in Discogs counts once.
 
-## Changing artists or links
+## Adding and changing artists or links
 
-Edit the lists in `scripts/build_artists_and_links.py`, then run:
+Use the admin page, which only runs on my computer. Start it in the project folder:
 
 ```
-python scripts/build_artists_and_links.py
+python admin/server.py
 ```
+
+Then open http://127.0.0.1:8000/admin/ (the site itself is at http://127.0.0.1:8000/). Press Ctrl+C to stop.
+
+The admin page lists names in `data/original-list.txt` that aren't on the map yet. It can find an artist on MusicBrainz to suggest their years. Saving writes `data/artists.json` and `data/links.json` and matches my Discogs records again. On the public site the admin page can't save anything.
 
 ## Viewing the site on my computer
 

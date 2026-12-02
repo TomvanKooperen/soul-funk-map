@@ -1,6 +1,6 @@
 # Soul & funk map: project description
 
-*Describes the project as of 1 December 2026. The numbers come from the data files on that date and change when the data changes.*
+*Describes the project as of 2 December 2026. The numbers come from the data files on that date and change when the data changes.*
 
 ## 1. What it is
 
@@ -92,6 +92,8 @@ js/crate.js           draws the "Your crate" panel
 js/albums.js          draws the studio albums
 js/musicbrainz.js     looks albums up on MusicBrainz
 js/app.js             connects everything and remembers the choices
+admin/server.py       admin server, for my computer only
+admin/index.html      admin page (with admin.js and admin.css)
 js/vendor/            D3 7.9.0 (charting library) and its licence
 
 data/artists.json     artists (generated)
@@ -100,8 +102,7 @@ data/collection.json  my records by these artists (generated)
 data/original-list.txt  my original artist list
 data/raw/             full Discogs export; never committed
 
-scripts/build_artists_and_links.py  source of artists and links
-scripts/build_collection.py         makes collection.json from Discogs
+scripts/build_collection.py  makes collection.json from Discogs
 
 reference/claude-ai-dashboard.html  original dashboard, for design only
 README.md             short introduction and how-to
@@ -126,7 +127,8 @@ Each JSON file has the form `{"rows": [...]}`.
 | `end_year` | Last year as a number (2026 for active artists) |
 | `active` | `"yes"` or `"no"` |
 | `scenes` | Scenes, separated by `"; "` |
-| `songs` | Key songs, separated by `" · "`; start with the first |
+| `songs` | Key songs, separated by `" · "`, best known first; can be empty |
+| `mbid` | Optional: the MusicBrainz ID chosen on the admin page |
 
 ### `links.json`
 
@@ -158,14 +160,14 @@ Each JSON file has the form `{"rows": [...]}`.
 ### Where the data comes from
 
 ```
-build_artists_and_links.py ──> artists.json ─┐
-                           └─> links.json ───┤
-                                             ├──> website
-Discogs export (CSV) ──┐                     │
+admin page ──> artists.json ─┐
+           └─> links.json ───┤
+                             ├──> website
+Discogs export (CSV) ──┐     │
 artists.json ──────────┴─> build_collection.py ──> collection.json
 ```
 
-Don't edit the JSON files by hand: running the scripts overwrites them.
+`artists.json` and `links.json` are the source: the admin page edits them. Don't edit `collection.json` by hand, because `build_collection.py` overwrites it.
 
 ### Rules used
 
@@ -222,11 +224,21 @@ python scripts/build_collection.py
 
 The first line is only needed once.
 
-**Change artists or links:** edit the lists in `scripts/build_artists_and_links.py`, then run it. If artists changed, run `build_collection.py` afterwards as well.
+**Add or change artists and links** with the admin page:
 
 ```
-python scripts/build_artists_and_links.py
+python admin/server.py
 ```
+
+Then open http://127.0.0.1:8000/admin/. It shows:
+
+- **From your list, not on the map yet:** names in `data/original-list.txt` (one per line; the first line is its title) that aren't on the map. Click one to add it. Names that look like an artist already on the map, such as "Martha Reeves and the Vandellas", are listed separately.
+- **The form:** name, MusicBrainz, years, scenes, key songs and links. **Find on MusicBrainz** lists the artists with that name; choose the right one by its description. Empty year fields are then filled in from MusicBrainz, to be checked: the first year is the first own release, and the last year is the death or end year. If neither is known, the artist is marked still active when they released something in the last ten years. The chosen ID is saved, so the studio albums show exactly that artist.
+- **Artists on the map:** click a name to edit or delete it. Renaming an artist also renames their links.
+
+Saving checks the input (unique name, years that make sense, at least one scene, links to artists on the map). It then writes the two files, numbers the links again, and runs `build_collection.py` if the Discogs export is there.
+
+The server only answers this computer, and only pages it serves itself. On the public site the admin page shows that nothing can be saved.
 
 **Save and upload changes:**
 
@@ -241,7 +253,8 @@ git push
 
 - **The artist facts are a draft.** Years, scenes, songs and links were written from memory and haven't been checked one by one.
 - **Years are simplified.** Only an artist's main run is shown, without reunions.
-- **"Still active" is tied to 2026** in `build_artists_and_links.py`, and needs updating each year.
+- **"Still active" runs to the current year** when something is saved on the admin page. Until then, active artists end at the year of the last save.
+- **New artists with another spelling on Discogs** (such as "Bobby Bland") need that spelling added to the `alias` list in `scripts/build_collection.py`, or their records aren't matched.
 - **43 artists have no links.** This means none were recorded, not that none exist.
 - **Albums depend on MusicBrainz**, which is often busy and can have mistakes. Owned marks miss albums under another title (my LP *Sam Cooke* isn't linked to *Songs by Sam Cooke*). Compilations never count, even one that Discogs also calls an album (such as Gladys Knight & the Pips' *The Look Of Love*).
 - **MusicBrainz classification can be odd.** For example, *16 Original Hits* is listed as a Booker T. & the M.G.'s studio album.
@@ -267,6 +280,7 @@ Choosing an artist sends that artist's name to MusicBrainz and loads pictures fr
 | 5 | Crate panel | Done |
 | 6 | Phone, touch and keyboard use, About section, README | Done |
 | – | Studio albums from MusicBrainz | Done |
+| – | Admin page for adding artists | Done; my expanded list still to add |
 | – | More features | Next |
 | 7 | Publish with GitHub Pages | Later, when I ask for it |
 
