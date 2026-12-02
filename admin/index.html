@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Soul &amp; funk map</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Admin: artists and links</h1>
+      <p class="lede">Add and edit the artists on the map. This page only works on your own computer, with <code>python admin/server.py</code> running. Saving changes <code>data/artists.json</code> and <code>data/links.json</code>, and matches your records again. <a href="../">Open the site</a></p>
+      <p class="message" id="status" role="status" hidden></p>
+    </header>
+
+    <section class="card" id="todo" aria-labelledby="todo-title">
+      <h2 id="todo-title">From your list, not on the map yet</h2>
+      <p class="sub">Names in <code>data/original-list.txt</code>. Click one to add it.</p>
+      <div id="todo-list"></div>
+    </section>
+
+    <section class="card" id="editor" aria-labelledby="editor-title" tabindex="-1" hidden>
+      <h2 id="editor-title">Add an artist</h2>
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="f-name">Name, as it should appear on the map</label>
+          <input id="f-name" required autocomplete="off">
+        </div>
+
+        <fieldset class="field">
+          <legend>MusicBrainz</legend>
+          <p class="sub">Choose the right artist to get suggested years, and so the studio albums show exactly this artist.</p>
+          <button class="button" id="mb-find" type="button">Find on MusicBrainz</button>
+          <div id="mb-results"></div>
+          <p class="sub" id="mb-note" role="status"></p>
+          <label for="f-mbid">MusicBrainz ID (optional)</label>
+          <input id="f-mbid" autocomplete="off" spellcheck="false" placeholder="filled in when you choose an artist above">
+        </fieldset>
+
+        <fieldset class="field years">
+          <legend>Active years</legend>
+          <label>From <input id="f-from" type="number" min="1900" step="1" inputmode="numeric"></label>
+          <label>To <input id="f-to" type="number" min="1900" step="1" inputmode="numeric"></label>
+          <label class="check"><input id="f-active" type="checkbox"> Still active</label>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Scenes and labels</legend>
+          <div id="f-scenes" class="scene-list"></div>
+          <div class="inline">
+            <input id="f-new-scene" placeholder="A new scene or label" aria-label="A new scene or label">
+            <button class="button" id="add-scene" type="button">Add</button>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-songs">Key songs, one per line, best known first</label>
+          <textarea id="f-songs" rows="4"></textarea>
+        </div>
+
+        <fieldset class="field">
+          <legend>Links to other artists</legend>
+          <div id="f-links"></div>
+          <button class="button" id="add-link" type="button">Add a link</button>
+          <datalist id="artist-names"></datalist>
+          <datalist id="link-kinds"></datalist>
+        </fieldset>
+
+        <div class="actions">
+          <button class="button primary" type="submit">Save</button>
+          <button class="button" id="cancel" type="button">Cancel</button>
+          <button class="button danger" id="delete" type="button">Delete this artist</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <div class="crate-top">
+        <h2 id="list-title">Artists on the map</h2>
+        <button class="button" id="new" type="button">Add an artist</button>
+      </div>
+      <div class="controls">
+        <input id="filter" type="search" placeholder="Find an artist" aria-label="Find an artist">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Artist</th><th scope="col">Years</th><th scope="col">Scenes</th><th scope="col">Links</th><th scope="col">MusicBrainz</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* Only for the admin page; the colours and basics come from ../css/style.css. */
+code { font-size: 0.9em; }
+.message.good { border-color: var(--good); }
+.field { margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
+.field legend, .field > label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 14px; }
+fieldset.field { border-top: 1px solid var(--border); padding-top: 12px; }
+input, textarea, select { box-sizing: border-box; max-width: 100%; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; }
+#f-name, #f-mbid, textarea { width: 100%; }
+.years { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.years legend { width: 100%; }
+.years input[type="number"] { width: 6.5em; margin-left: 4px; }
+.check { display: inline-flex; gap: 6px; align-items: center; }
+.scene-list { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 8px; font-size: 14px; }
+.inline { display: flex; gap: 8px; flex-wrap: wrap; }
+.inline input { flex: 1 1 200px; }
+.link-row { display: grid; grid-template-columns: auto minmax(140px, 1fr) minmax(100px, 0.6fr) minmax(140px, 1.4fr) auto; gap: 6px; margin-bottom: 6px; align-items: center; }
+.link-row > * { min-width: 0; width: 100%; }
+.link-row > .button { width: auto; }
+@media (max-width: 700px) { .link-row { grid-template-columns: 1fr 1fr; } }
+.mb-choice { display: flex; gap: 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+#mb-results { margin: 8px 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.button.danger { margin-left: auto; color: var(--reissue); border-color: var(--reissue); }
+.button:disabled { opacity: 0.5; cursor: default; }
+.todo-group + .todo-group { margin-top: 12px; }
+.controls { margin-bottom: 8px; }

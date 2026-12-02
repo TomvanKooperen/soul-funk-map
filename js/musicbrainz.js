@@ -105,11 +105,16 @@ export function chooseArtist(artist, results) {
 
 // ---- Albums ----
 
+async function search(name, limit, wanted) {
+  const words = name.replace(/["\\]/g, ' ').replace(/\s+/g, ' ').trim();
+  const query = encodeURIComponent(`artist:"${words}" OR alias:"${words}"`);
+  return (await request(`artist?query=${query}&limit=${limit}`, wanted)).artists ?? [];
+}
+
+// An artist chosen by hand on the admin page has its MusicBrainz ID saved: then no guessing is needed.
 async function findArtist(artist, wanted) {
-  const name = artist.artist.replace(/["\\]/g, ' ').replace(/\s+/g, ' ').trim();
-  const query = encodeURIComponent(`artist:"${name}" OR alias:"${name}"`);
-  const answer = await request(`artist?query=${query}&limit=25`, wanted);
-  return chooseArtist(artist, answer.artists ?? []);
+  if (artist.mbid) return request(`artist/${artist.mbid}?inc=aliases`, wanted);
+  return chooseArtist(artist, await search(artist.artist, 25, wanted));
 }
 
 // Studio albums only: MusicBrainz gives compilations, live albums, soundtracks and so on a second type.
@@ -130,6 +135,26 @@ async function findAlbums(id, wanted) {
     groups.push(...page);
     if (!page.length || groups.length >= answer['release-group-count']) return studioAlbums(groups);
   }
+}
+
+// ---- For the admin page ----
+
+// The artists MusicBrainz finds for a name, best first, for choosing by hand.
+export const searchArtists = (name) => search(name, 10, () => true);
+
+// The first and latest year of an artist's own releases (no compilations or live albums).
+export async function releaseYears(id) {
+  const years = [];
+  for (let offset = 0, pages = 0; pages < 4; pages += 1) {
+    const answer = await request(
+      `release-group?artist=${id}&release-group-status=website-default&limit=100&offset=${offset}`, () => true);
+    const page = answer['release-groups'] ?? [];
+    page.filter((g) => !g['secondary-types']?.length && g['first-release-date'])
+      .forEach((g) => years.push(yearOf(g['first-release-date'])));
+    offset += page.length;
+    if (!page.length || offset >= answer['release-group-count']) break;
+  }
+  return years.length ? { first: Math.min(...years), latest: Math.max(...years) } : null;
 }
 
 // ---- What the page uses ----

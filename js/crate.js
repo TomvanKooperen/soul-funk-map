@@ -164,11 +164,11 @@ function drawArtist(el, data, owned, { pick, spot }, onPick, onSpot) {
   if (dated.length) drawShelf(el, artist, dated, spot, onSpot);
   if (undated.length) drawUndated(el, undated, spot, onSpot);
 
-  const songs = artist.songs.split(' · ').map((song) => {
+  const songs = artist.songs.split(' · ').filter(Boolean).map((song) => {
     const have = ownsSong(records, song);
     return make('span', have ? 'chip have' : 'chip', have ? `✓ ${song}` : song);
   });
-  el.append(...chipRow(records.length ? 'Key songs' : 'Start digging with', songs));
+  if (songs.length) el.append(...chipRow(records.length ? 'Key songs' : 'Start digging with', songs));
   if (records.length) el.append(make('p', 'sub note', '✓ means one of your records carries that title. Songs on albums with another title are not ticked.'));
 
   if (records.length) {
