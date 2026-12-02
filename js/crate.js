@@ -1,10 +1,15 @@
 // Draws the "Your crate" panel: an overview, or the records of the picked artist.
 import { make, drawDisc } from './views.js';
-import { recordsBy, ownsSong, connectedArtists } from './data.js';
+import { recordsBy, ownsSong, connectedArtists, isCompilation } from './data.js';
 import { drawAlbums } from './albums.js';
 
 const isLP = (record) => record.kind.includes('LP');
-const labelColor = (record) => (record.reissue === 'yes' ? 'var(--reissue)' : 'var(--not-reissue)');
+// Green for a compilation (even a reissued one), orange for a reissue, blue for the rest.
+function labelColor(record) {
+  if (isCompilation(record)) return 'var(--compilation)';
+  return record.reissue === 'yes' ? 'var(--reissue)' : 'var(--not-reissue)';
+}
+const reissueText = (record) => (record.reissue === 'yes' ? 'Marked as a reissue' : 'Not marked as a reissue');
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 function artistChip(name, extra, dim, onPick) {
@@ -87,7 +92,7 @@ function drawShelf(el, artist, records, spot, onSpot) {
         tip.replaceChildren(
           make('strong', null, record.title),
           make('div', null, `${record.year} · ${record.kind} · ${record.label}`),
-          make('div', null, record.reissue === 'yes' ? 'Marked as a reissue' : 'Not marked as a reissue'),
+          make('div', null, isCompilation(record) ? `Compilation · ${reissueText(record).toLowerCase()}` : reissueText(record)),
         );
         tip.hidden = false;
         const [px, py] = d3.pointer(event, shelf);

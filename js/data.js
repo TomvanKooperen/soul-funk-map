@@ -89,17 +89,52 @@ function plain(text) {
     .replace(/\(.*?\)/g, '').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
+// Discogs marks compilations with "Comp" in the format, as in "LP, Comp, RE".
+export const isCompilation = (record) => record.format.split(', ').includes('Comp');
+
+// Numbers up to 99 as words, so "25" and "Twenty-Five", or "25th" and "Twenty-Fifth", are the same.
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
+  'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const NTH = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' };
+
+function numberWords(word) {
+  const [, digits, ending] = word.match(/^(\d+)(st|nd|rd|th)?$/) ?? [];
+  const n = Number(digits);
+  if (!digits || n > 99) return word; // years and the like stay as they are
+  const words = n < 20 ? [ONES[n]] : [TENS[Math.floor(n / 10)], ...(n % 10 ? [ONES[n % 10]] : [])];
+  if (ending) {
+    const last = words.pop();
+    words.push(NTH[last] ?? (last.endsWith('y') ? `${last.slice(0, -1)}ieth` : `${last}th`));
+  }
+  return words.join(' ');
+}
+
 // The words of an album title in alphabetical order, so "Complete & Unbelievable: The Otis Redding
 // Dictionary of Soul" equals "The Otis Redding Dictionary Of Soul - Complete & Unbelievable".
 function albumWords(title) {
   return plain(title.replaceAll('&', ' and ').replace(/\[.*?\]/g, ''))
+    .split(' ').map(numberWords).join(' ')
     .split(' ').filter((word) => !['the', 'a', 'and'].includes(word)).sort().join(' ');
 }
 
+// A title as a whole, and its main part without an addition such as ": …", " - …" or "featuring …".
+// "Black & Blue Featuring: The Love I Lost" then also counts as "Black & Blue".
+function titleForms(title) {
+  const main = title.split(/:| - |\bfeat(?:uring)?\b/i)[0];
+  return { whole: albumWords(title), main: albumWords(main) };
+}
+
 // Is one of these records an LP with this album title? Singles with the same name don't count.
+// Whole titles must match, or the main part of one must be the whole of the other.
 export function ownsAlbum(records, title) {
-  const words = albumWords(title);
-  return words !== '' && records.some((r) => r.kind.includes('LP') && albumWords(r.title) === words);
+  const album = titleForms(title);
+  if (!album.whole) return false;
+  return records.some((r) => {
+    if (!r.kind.includes('LP')) return false;
+    const mine = titleForms(r.title);
+    return mine.whole === album.whole || (mine.main && mine.main === album.whole) || (album.main && album.main === mine.whole);
+  });
 }
 
 // Does the title of one of these records contain the song, or the other way round ("Shaft")?

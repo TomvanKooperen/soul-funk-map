@@ -65,7 +65,7 @@ From top to bottom:
 Without a chosen artist, it lists my ten deepest crates and every artist I own nothing by. With one, it shows:
 
 - **Totals:** records, LPs, singles, reissues and active years.
-- **Shelf:** a disc per record, placed by pressing year against the artist's active years. Big discs are LPs, small ones singles. The label is blue if the record isn't marked as a reissue, and orange if it is. Discs never overlap.
+- **Shelf:** a disc per record, placed by pressing year against the artist's active years. Big discs are LPs, small ones singles. The label is green for a compilation ("Comp" in the Discogs format, even when it is also a reissue), orange for a reissue and blue for the rest. Discs never overlap.
 - **Year unknown:** records without a pressing year, listed separately.
 - **Key songs:** ticked (✓) when the title of one of my records matches.
 - **Record cards:** year, label, format, folder, date added, notes and a Discogs link.
@@ -173,6 +173,7 @@ Don't edit the JSON files by hand: running the scripts overwrites them.
 - **Chaka Khan:** her solo records don't count for Rufus & Chaka Khan.
 - **Double entries:** a release listed twice in Discogs counts once per artist, so a real second copy isn't counted either.
 - **Reissue:** "yes" if the Discogs format contains RE, RP, RM or Unofficial.
+- **Compilation:** if the Discogs format contains Comp. Worked out on the page; there is no separate field.
 - **LP or single:** any kind containing "LP" counts as an LP; everything else, including a 12", counts as a single.
 - **Song ticks:** compare titles only, ignoring anything in brackets. Track lists aren't known.
 
@@ -182,7 +183,7 @@ Fetched live when an artist is chosen, and kept in memory until the page is relo
 
 - **Artist matching:** only an exact name or alias counts. Dates, music style and country must then support it, and lookalikes need a clear winner. Otherwise a message is shown instead of albums.
 - **Studio albums only:** official album releases without a second type such as Compilation or Live. Albums without a date are left out.
-- **Owned:** an LP of mine with the same title words, in any order. Singles don't count.
+- **Owned:** an LP of mine with the same title words, in any order. Singles don't count. Numbers up to 99 count the same as words ("25th" = "Twenty-Fifth"). An addition after ":", " - " or "featuring" may be missing on one side, so *Black & Blue Featuring: The Love I Lost* counts as *Black & Blue*.
 - **Requests:** one at a time, at least 1.1 seconds apart, tried up to four times if MusicBrainz is busy.
 - **Artwork:** from the Cover Art Archive, or a plain record if there is none.
 
