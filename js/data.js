@@ -125,13 +125,13 @@ function titleForms(title) {
   return { whole: albumWords(title), main: albumWords(main) };
 }
 
-// Is one of these records an LP with this album title? Singles with the same name don't count.
+// Is one of these records an LP with this album title? Singles and compilations don't count.
 // Whole titles must match, or the main part of one must be the whole of the other.
 export function ownsAlbum(records, title) {
   const album = titleForms(title);
   if (!album.whole) return false;
   return records.some((r) => {
-    if (!r.kind.includes('LP')) return false;
+    if (!r.kind.includes('LP') || isCompilation(r)) return false;
     const mine = titleForms(r.title);
     return mine.whole === album.whole || (mine.main && mine.main === album.whole) || (album.main && album.main === mine.whole);
   });

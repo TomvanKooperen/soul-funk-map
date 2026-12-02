@@ -183,7 +183,7 @@ Fetched live when an artist is chosen, and kept in memory until the page is relo
 
 - **Artist matching:** only an exact name or alias counts. Dates, music style and country must then support it, and lookalikes need a clear winner. Otherwise a message is shown instead of albums.
 - **Studio albums only:** official album releases without a second type such as Compilation or Live. Albums without a date are left out.
-- **Owned:** an LP of mine with the same title words, in any order. Singles don't count. Numbers up to 99 count the same as words ("25th" = "Twenty-Fifth"). An addition after ":", " - " or "featuring" may be missing on one side, so *Black & Blue Featuring: The Love I Lost* counts as *Black & Blue*.
+- **Owned:** an LP of mine with the same title words, in any order. Singles and compilations don't count. Numbers up to 99 count the same as words ("25th" = "Twenty-Fifth"). An addition after ":", " - " or "featuring" may be missing on one side, so *Black & Blue Featuring: The Love I Lost* counts as *Black & Blue*.
 - **Requests:** one at a time, at least 1.1 seconds apart, tried up to four times if MusicBrainz is busy.
 - **Artwork:** from the Cover Art Archive, or a plain record if there is none.
 
@@ -243,7 +243,7 @@ git push
 - **Years are simplified.** Only an artist's main run is shown, without reunions.
 - **"Still active" is tied to 2026** in `build_artists_and_links.py`, and needs updating each year.
 - **43 artists have no links.** This means none were recorded, not that none exist.
-- **Albums depend on MusicBrainz**, which is often busy and can have mistakes. Owned marks miss albums under another title (my LP *Sam Cooke* isn't linked to *Songs by Sam Cooke*), and could mark a compilation that shares an album's title.
+- **Albums depend on MusicBrainz**, which is often busy and can have mistakes. Owned marks miss albums under another title (my LP *Sam Cooke* isn't linked to *Songs by Sam Cooke*). Compilations never count, even one that Discogs also calls an album (such as Gladys Knight & the Pips' *The Look Of Love*).
 - **MusicBrainz classification can be odd.** For example, *16 Original Hits* is listed as a Booker T. & the M.G.'s studio album.
 - **Facts to check:** MusicBrainz lists Clarence Carter as died on 14 May 2026, Latimore as died on 22 August 2026, and War as ended in 1994. Here all three are "still active". Nothing has been changed; check another source first.
 - **Song ticks miss album tracks** when the album has a different title.
